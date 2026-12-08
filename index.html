@@ -1,17 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Landing Page</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; padding: 80px 20px; }
-    a { display: inline-block; padding: 12px 24px; background: #222; color: #fff; border-radius: 6px; text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIY Robotics Projects Collection | Aslam Hossain</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Trebuchet MS", system-ui, sans-serif; background: #f3f4f7; color: #333; line-height: 1.6; }
+  a { color: #0b3fd9; overflow-wrap: anywhere; }
+  header { text-align: center; padding: 30px 16px; }
+  header a { display: inline-block; text-decoration: none; color: #fff; font-size: clamp(22px, 4vw, 40px); font-weight: bold;
+             padding: 6px 24px; border-radius: 8px; background: linear-gradient(#0626ff, #00e5ff); }
+  header p { font-weight: bold; color: #555; margin-top: 8px; }
+  main { max-width: 1200px; margin: auto; padding: 0 20px 60px; }
+  .grid { display: grid; gap: 36px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; }
+  .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #dde1e8; color: #666; }
+  .tag { display: inline-block; background: #1abc9c; color: #fff; font-size: 12px; font-weight: bold; padding: 2px 10px; margin: 16px 0 8px; text-transform: uppercase; }
+  .card h2 { font-size: 24px; line-height: 1.3; color: #444; }
+  .meta { font-size: 14px; margin: 6px 0 10px; }
+  .more { display: inline-block; margin-top: 14px; padding: 7px 18px; border: 1px solid #555; color: #333; text-decoration: none; }
+  .post h1 { color: #e60000; text-align: center; font-size: clamp(22px, 3.5vw, 32px); line-height: 1.3; margin-bottom: 20px; }
+  .post .desc { color: #666; margin-bottom: 22px; }
+  .post h3 { color: #555; }
+  .post ol { padding-left: 24px; margin: 6px 0 20px; color: #666; }
+  .media { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .media .video { flex: 1 1 520px; aspect-ratio: 16/9; width: 100%; border: 0; }
+  .media .fb { width: 340px; max-width: 100%; height: 500px; border: 0; }
+  body.single { background: #fff; }
+  body.single header { display: none; }
+  body.single main { max-width: 1840px; padding: 12px clamp(14px, 3.5vw, 66px) 60px; }
+  .post .desc { font-size: 18px; }
+  .post h3 { font-family: Georgia, serif; }
+  .post ol { list-style: none; padding-left: 2px; margin-bottom: 14px; }
+  .media { gap: 18px; }
+  .media .video { flex: 0 1 894px; min-width: 0; }
+  .side { flex: 0 1 670px; }
+  .side { width: 670px; max-width: 100%; border: 1px solid #ddd; border-radius: 14px; padding: 28px; text-align: center; }
+  .side a.btn { display: block; margin-top: 16px; padding: 10px; border-radius: 8px; background: #0866ff; color: #fff; font-weight: bold; text-decoration: none; }
+  .back { display: inline-block; margin-top: 24px; }
+</style>
 </head>
 <body>
-  <h1>Welcome!</h1>
-  <p>Ekhane apnar product ba nijer somporke likhun.</p>
-  <a href="mailto:you@example.com">Contact Me</a>
+<header>
+  <a id="home">▶ DIY Robotics Projects Collection</a>
+  <p>👇 Explore Robotics Builds 👇</p>
+</header>
+<main id="main"></main>
+
+<script>
+// ====== EDIT ONLY THIS SECTION ======
+const AUTHOR = "Aslam Hossain";
+const FACEBOOK_PAGE = "";   // your Facebook page URL, e.g. https://www.facebook.com/yourpage
+
+const PRODUCTS_LINK = "https://wa.me/c/8801647467658";
+
+const PROJECTS = [
+  {
+    page: "fire",                 // page link: ?v=fire
+    videoId: "G9ymN5WgMB4",
+    category: "ESP32",
+    date: "March 25, 2026",
+    shortTitle: "Fire Fighting Robot",
+    title: "How to Make a Fire Fighting Robot with WhatsApp Message Alert using ESP32",
+    description: "How to Make Fire Fighter Robot with WhatsApp Message Alert using ESP32. In this video, I will show you how to make a fire fighter robot using the ESP32 microcontroller. This autonomous robot detects fire using analog flame sensors and moves toward the source to extinguish it using a mini water pump. It also features a servo motor to spray water directionally and automatically. Most importantly, the robot sends a WhatsApp message alert when it detects fire, making it perfect for real-time fire monitoring and early warning. Whether you’re a beginner or experienced in robotics, this project is a great way to learn about ESP32, IoT, automation, and real-time alerts. Watch the full video to understand the circuit, code, and working mechanism.",
+    codeLink: "https://sub4unlock.io/pPzJx"
+  },
+  {
+    page: "gesture",
+    videoId: "1niIIu9yVH4",
+    category: "ESP32",
+    date: "March 25, 2026",
+    shortTitle: "Gesture Controlled Car using ESP32",
+    title: "Hand Gesture Controlled Car using ESP32 and ESP-NOW | MPU6050",
+    description: "Build a car that you control with hand gestures, using two ESP32 boards talking over ESP-NOW and an MPU6050 motion sensor.",
+    codeLink: "https://sub4unlock.io/0lef3"
+  },
+  {
+    page: "soccer",
+    videoId: "",                  // add the YouTube video ID
+    category: "ESP32",
+    date: "March 25, 2026",
+    shortTitle: "How to Make Soccer Bot",
+    title: "How to Make Soccer Bot with FlySky Transmitter and ESP32 Arduino Program",
+    description: "A soccer robot controlled by a FlySky i6 transmitter and an ESP32, with three speed modes and a fail-safe that stops the motors.",
+    codeLink: ""                  // add the code link
+  }
+];
+// ====================================
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function thumb(p) {
+  const fallback = () => el("div", { className: "thumb", textContent: p.shortTitle });
+  if (!p.videoId) return fallback();
+  const img = el("img", { className: "thumb", alt: p.shortTitle, src: `https://i.ytimg.com/vi/${p.videoId}/hqdefault.jpg` });
+  img.onerror = () => img.replaceWith(fallback());
+  return img;
+}
+
+function card(p) {
+  const url = `?v=${p.page}`;
+  return el("article", { className: "card" },
+    el("a", { href: url }, thumb(p)),
+    el("span", { className: "tag", textContent: p.category }),
+    el("h2", { textContent: p.shortTitle }),
+    el("div", { className: "meta", textContent: `By ${AUTHOR} / ${p.date}` }),
+    el("p", { textContent: p.description.slice(0, 120) + "..." }),
+    el("a", { className: "more", href: url, textContent: "Read More" })
+  );
+}
+
+function post(p) {
+  const box = el("article", { className: "post" },
+    el("h1", { textContent: p.title }),
+    el("p", { className: "desc", textContent: p.description + " Don’t forget to like, share and subscribe for more projects!" })
+  );
+  if (p.codeLink) {
+    box.append(
+      el("h3", {}, "Circuit Diagram and Code: [ ", el("a", { href: p.codeLink, textContent: p.codeLink, target: "_blank", rel: "noopener" }), " ]"),
+      el("h3", { textContent: "How to Unlock the Code:" }),
+      el("ol", {},
+        el("li", { textContent: "1️⃣ Copy the link and paste it into a new browser." }),
+        el("li", { textContent: "2️⃣ You’ll be directed to my YouTube channel. Hit the Subscribe button!" }),
+        el("li", { textContent: "3️⃣ Go back to the browser, and the code will be unlocked! 💡 Already subscribed? Then return to the browser, there is no need to subscribe again!" })
+      )
+    );
+  } else {
+    box.append(el("h3", { textContent: "Circuit Diagram and Code: coming soon" }));
+  }
+  const media = el("div", { className: "media" });
+  if (p.videoId) media.append(el("iframe", { className: "video", title: p.shortTitle, allowFullscreen: true,
+    referrerPolicy: "strict-origin-when-cross-origin", src: `https://www.youtube.com/embed/${p.videoId}` }));
+  if (FACEBOOK_PAGE) media.append(el("iframe", { className: "fb", title: "Facebook page",
+    src: `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PAGE)}&tabs=&width=500&height=500` }));
+  else media.append(el("div", { className: "side" },
+    el("h2", { textContent: "RoboTech Innovator" }),
+    el("p", { textContent: "Go through the link to view our available products:" }),
+    el("a", { className: "btn", href: PRODUCTS_LINK, textContent: "View Products", target: "_blank", rel: "noopener" })
+  ));
+  box.append(media, el("a", { className: "back", href: location.pathname, textContent: "← All projects" }));
+  return box;
+}
+
+document.getElementById("home").href = location.pathname;
+const current = PROJECTS.find(p => p.page === new URLSearchParams(location.search).get("v"));
+if (current) {
+  document.title = current.title;
+  document.body.className = "single";
+  document.getElementById("main").append(post(current));
+} else {
+  document.getElementById("main").append(el("div", { className: "grid" }, ...PROJECTS.map(card)));
+}
+</script>
 </body>
 </html>
