@@ -125,6 +125,14 @@ h2.sec{font-size:20px;font-weight:700;margin:24px 0 14px}
 .lock-btn:hover{background:#c40000}
 .lock-note{margin-top:10px;color:light-dark(#0b6e4f,#6fd3a8);font:500 15px Roboto,Arial,sans-serif}
 .post ol{list-style:none;margin:10px 0 0 2px;color:light-dark(#666,#bbb);font-size:16px;line-height:1.9}
+.yt-watch{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 28px}
+.yt-thumb{position:relative;display:block;width:min(640px,100%);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.yt-thumb:hover img{transform:scale(1.03)}
+.yt-thumb .play{position:absolute;left:50%;top:50%;width:68px;height:48px;translate:-50% -50%}
+.yt-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:23px;background:#ff0000;color:#fff;font:600 16px Roboto,Arial,sans-serif;text-decoration:none}
+.yt-btn:hover{background:#cc0000}
+.yt-btn svg{width:26px;height:18px}
 </style>
 </head>
 <body>
@@ -1777,6 +1785,16 @@ function post(p) {
     el("a", { className: "back", href: "#", textContent: "← All projects" }),
     el("h1", { textContent: p.title }),
     el("p", { className: "desc", textContent: (p.description || `In this video, I will show you ${p.shortTitle}. Watch the full video on my YouTube channel to understand the circuit, code and working process.`) + " Don’t forget to like, share and subscribe for more projects!" }));
+  if (p.videoId) {
+    const url = "https://www.youtube.com/watch?v=" + p.videoId;
+    const play = '<svg class="play" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>';
+    const th = el("a", { className: "yt-thumb", href: url, target: "_blank", rel: "noopener", ariaLabel: "Watch the video on YouTube" },
+      el("img", { src: "thumbs/" + p.videoId + ".jpg", alt: p.shortTitle || p.title, loading: "lazy" }));
+    th.insertAdjacentHTML("beforeend", play);
+    const btn = el("a", { className: "yt-btn", href: url, target: "_blank", rel: "noopener" }, "Watch the Video on YouTube");
+    btn.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#fff"/><path d="M45 24 27 14v20z" fill="#f00"/></svg>');
+    box.append(el("div", { className: "yt-watch" }, th, btn));
+  }
   if (p.codeLink) {
     box.append(
       el("h4", {}, "Circuit Diagram and Code: [ ", el("a", { href: p.codeLink, textContent: p.codeLink, target: "_blank", rel: "noopener" }), " ]"),
