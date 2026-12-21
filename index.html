@@ -34,7 +34,7 @@ main{max-width:1284px;margin:0 auto;padding:0 24px 60px}
 @media(max-width:600px){main{padding:0 12px 40px}}
 
 /* banner */
-.banner{position:relative;margin-top:4px;height:clamp(90px,16vw,206px);border-radius:14px;overflow:hidden;background:#0a1a3a}
+.banner{position:relative;margin-top:4px;height:clamp(100px,16vw,206px);border-radius:14px;overflow:hidden;background:#0a1a3a}
 .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .banner svg.elec{position:absolute;inset:0;width:100%;height:100%;display:block}
 .elec .pulse path{stroke-dasharray:14 260;animation:flow 3s linear infinite}
@@ -76,7 +76,17 @@ main{max-width:1284px;margin:0 auto;padding:0 24px 60px}
 .ico.wa{background:#25d366}.ico.tg{background:#229ed9}.ico.mail{background:#ea4335}
 .subscribe{display:flex;width:fit-content;align-items:center;margin-top:12px;height:40px;padding:0 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:500}
 .subscribe:hover{opacity:.85}
-@media(max-width:600px){.chan{gap:14px;align-items:flex-start}}
+@media(max-width:600px){
+  .chan{flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:16px}
+  .chan > div:not(.avatar){width:100%;display:flex;flex-direction:column;align-items:center}
+  .avatar{width:96px}
+  .stats{justify-content:center}
+  .about.clamp{-webkit-line-clamp:2}
+  .subscribe{width:100%;max-width:340px;justify-content:center;margin-top:14px}
+  .aboutbox{width:100%;margin-top:18px}
+  .links{justify-content:center;gap:8px}
+  .links a{font-size:13px;padding:5px 12px 5px 5px}
+}
 
 /* tabs */
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-top:8px;overflow-x:auto}
@@ -123,6 +133,13 @@ h2.sec{font-size:20px;font-weight:700;margin:24px 0 14px}
 .post h4 a{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
 .lock-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;margin-left:6px;border-radius:20px;background:var(--red);color:#fff;font:500 15px Roboto,Arial,sans-serif;vertical-align:middle}
 .lock-btn:hover{background:#c40000}
+.post h4 a.lock-btn{color:#fff;text-decoration:none}
+@media(max-width:600px){
+  .post{padding-top:12px}
+  .post h4 a.lock-btn{display:flex;width:100%;justify-content:center;margin:10px 0 0}
+  .yt-btn{width:100%;max-width:360px;justify-content:center;font-size:15px}
+  .post ol{font-size:15px}
+}
 .lock-note{margin-top:10px;color:light-dark(#0b6e4f,#6fd3a8);font:500 15px Roboto,Arial,sans-serif}
 .post ol{list-style:none;margin:10px 0 0 2px;color:light-dark(#666,#bbb);font-size:16px;line-height:1.9}
 .yt-watch{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 28px}
