@@ -1752,9 +1752,10 @@ function lockBox(p) {
   if (done) { show(); return wrap; }
   btn.addEventListener("click", () => {
     status.textContent = "⏳ Subscribe on my channel, then come back here. The code link will unlock...";
-    let left = 10;
+    const UNLOCK_SECONDS = 60;   // wait time before the code unlocks
+    const end = Date.now() + UNLOCK_SECONDS * 1000;
     const t = setInterval(() => {
-      left--;
+      const left = Math.ceil((end - Date.now()) / 1000);
       if (left <= 0 && document.visibilityState === "visible") { clearInterval(t); show(); }
       else if (left > 0) status.textContent = `⏳ Subscribe on my channel, then come back here. Unlocking in ${left}s...`;
     }, 1000);
