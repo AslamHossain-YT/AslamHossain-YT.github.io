@@ -3,157 +3,1621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIY Robotics Projects Collection | Aslam Hossain</title>
+<title>DIY Robotics Projects Collection</title>
+<meta name="claude:search" content="A channel-style project library for DIY robotics videos. The front page has a banner, round profile picture, channel name, stats, tabs and a grid of video cards with thumbnails; each card's Get Code button opens a page with the project title, description, circuit diagram and code link, and steps to unlock the code. Videos do not play here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Trebuchet MS", system-ui, sans-serif; background: #f3f4f7; color: #333; line-height: 1.6; }
-  a { color: #0b3fd9; overflow-wrap: anywhere; }
-  header { text-align: center; padding: 30px 16px; }
-  header a { display: inline-block; text-decoration: none; color: #fff; font-size: clamp(22px, 4vw, 40px); font-weight: bold;
-             padding: 6px 24px; border-radius: 8px; background: linear-gradient(#0626ff, #00e5ff); }
-  header p { font-weight: bold; color: #555; margin-top: 8px; }
-  main { max-width: 1200px; margin: auto; padding: 0 20px 60px; }
-  .grid { display: grid; gap: 36px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; }
-  .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #dde1e8; color: #666; }
-  .tag { display: inline-block; background: #1abc9c; color: #fff; font-size: 12px; font-weight: bold; padding: 2px 10px; margin: 16px 0 8px; text-transform: uppercase; }
-  .card h2 { font-size: 24px; line-height: 1.3; color: #444; }
-  .meta { font-size: 14px; margin: 6px 0 10px; }
-  .more { display: inline-block; margin-top: 14px; padding: 7px 18px; border: 1px solid #555; color: #333; text-decoration: none; }
-  .post h1 { color: #e60000; text-align: center; font-size: clamp(22px, 3.5vw, 32px); line-height: 1.3; margin-bottom: 20px; }
-  .post .desc { color: #666; margin-bottom: 22px; }
-  .post h3 { color: #555; }
-  .post ol { padding-left: 24px; margin: 6px 0 20px; color: #666; }
-  .media { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
-  .media .video { flex: 1 1 520px; aspect-ratio: 16/9; width: 100%; border: 0; }
-  .media .fb { width: 340px; max-width: 100%; height: 500px; border: 0; }
-  body.single { background: #fff; }
-  body.single header { display: none; }
-  body.single main { max-width: 1840px; padding: 12px clamp(14px, 3.5vw, 66px) 60px; }
-  .post .desc { font-size: 18px; }
-  .post h3 { font-family: Georgia, serif; }
-  .post ol { list-style: none; padding-left: 2px; margin-bottom: 14px; }
-  .media { gap: 18px; }
-  .media .video { flex: 0 1 894px; min-width: 0; }
-  .side { flex: 0 1 670px; }
-  .side { width: 670px; max-width: 100%; border: 1px solid #ddd; border-radius: 14px; padding: 28px; text-align: center; }
-  .side a.btn { display: block; margin-top: 16px; padding: 10px; border-radius: 8px; background: #0866ff; color: #fff; font-weight: bold; text-decoration: none; }
-  .back { display: inline-block; margin-top: 24px; }
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--sub:light-dark(#606060,#aaa);
+  --chip:light-dark(#f2f2f2,#272727);--chipH:light-dark(#e5e5e5,#3a3a3a);--line:light-dark(#e5e5e5,#303030);
+  --red:#e60000;--blue:light-dark(#065fd4,#3ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Roboto,Arial,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-.3px;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.searchbar{flex:1;max-width:560px;margin:0 auto;display:flex}
+.searchbar input{flex:1;height:40px;padding:0 16px;font:16px Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:40px 0 0 40px}
+.searchbar button{width:64px;height:40px;background:var(--chip);border:1px solid var(--line);border-radius:0 40px 40px 0;display:grid;place-items:center}
+.searchbar svg{width:20px;height:20px}
+.top .spacer{width:110px}
+@media(max-width:640px){.brand span{display:none}.top .spacer{display:none}}
+
+main{max-width:1284px;margin:0 auto;padding:0 24px 60px}
+@media(max-width:600px){main{padding:0 12px 40px}}
+
+/* banner */
+.banner{position:relative;margin-top:4px;height:clamp(90px,16vw,206px);border-radius:14px;overflow:hidden;
+  background:linear-gradient(110deg,#e9f4ff 0%,#fff 45%,#e9f4ff 100%);color:#1a2b6b;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner svg.circ{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.banner .pill{position:relative;background:#2c3d9b;color:#fff;font-weight:500;font-size:clamp(11px,1.6vw,20px);padding:.35em 1.4em .35em 1em;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.banner ul{position:relative;list-style:none;font-size:clamp(9px,1.3vw,16px);font-weight:500;line-height:1.5}
+.banner ul li::before{content:"* "}
+
+/* channel header */
+.chan{display:flex;gap:24px;align-items:center;padding:20px 0 8px}
+.avatar{flex:none;width:clamp(72px,13vw,160px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,#7cc6ff,#1d7bd6);color:#fff;font-weight:700;font-size:clamp(26px,5vw,56px)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.chan h1{font-size:clamp(24px,3.6vw,36px);line-height:1.1;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--sub)}
+.stats b{color:var(--ink);font-weight:500}
+.about{margin-top:8px;color:var(--sub);font-size:14px;max-width:720px}
+.about.clamp{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.more-btn{font-weight:500;color:var(--ink);font-size:14px}
+.links{margin-top:6px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.links a{color:var(--blue);font-weight:500}
+.subscribe{display:inline-flex;align-items:center;margin-top:12px;height:40px;padding:0 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:500}
+.subscribe:hover{opacity:.85}
+@media(max-width:600px){.chan{gap:14px;align-items:flex-start}}
+
+/* tabs */
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-top:8px;overflow-x:auto}
+.tabs button{height:48px;padding:0 14px;font-size:16px;font-weight:500;color:var(--sub);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.chips button{height:34px;padding:0 14px;border-radius:8px;background:var(--chip);font-weight:500;font-size:14px}
+.chips button:hover{background:var(--chipH)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+h2.sec{font-size:20px;font-weight:700;margin:24px 0 14px}
+
+/* cards */
+.grid{display:grid;gap:36px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(84%,300px),1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.row .card{scroll-snap-align:start}
+.card{display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1d2b5e}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s;opacity:0}
+.th img.ok{opacity:1}
+.card:hover .th img{transform:scale(1.03)}
+.fall{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:16px 18px;color:#fff;
+  font-weight:700;font-size:clamp(18px,2vw,22px);line-height:1.15}
+.fall small{font-size:12px;font-weight:500;opacity:.85;margin-bottom:6px}
+.badge{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:500;padding:1px 6px;border-radius:4px}
+.info{display:flex;gap:12px}
+.info .mini{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#1d7bd6;color:#fff;font-size:13px;font-weight:700}
+.info .mini img{width:100%;height:100%;object-fit:cover}
+.info h3{font-size:16px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info p{font-size:14px;color:var(--sub);margin-top:2px}
+.get{align-self:flex-start;margin-left:48px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:18px;background:var(--red);color:#fff;font-weight:500;font-size:14px}
+.get:hover{background:#c40000}
+.get.soon{background:var(--chip);color:var(--sub)}
+.empty{color:var(--sub);padding:40px 0;text-align:center}
+
+/* project page */
+.post{max-width:1240px;margin:0 auto;padding:20px 0 40px;font-family:"Trebuchet MS",system-ui,sans-serif}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--chip);font:500 14px Roboto,Arial,sans-serif;margin-bottom:24px}
+.post h1{color:var(--red);text-align:center;font-size:clamp(24px,3.6vw,40px);line-height:1.25;margin-bottom:22px}
+.post .desc{color:light-dark(#666,#bbb);font-size:clamp(16px,1.5vw,19px);line-height:1.75;margin-bottom:24px}
+.post h4{font-family:Georgia,serif;font-size:clamp(17px,1.6vw,21px);color:light-dark(#555,#ccc);margin-top:4px}
+.post h4 a{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+.lock-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;margin-left:6px;border-radius:20px;background:var(--red);color:#fff;font:500 15px Roboto,Arial,sans-serif;vertical-align:middle}
+.lock-btn:hover{background:#c40000}
+.lock-note{margin-top:10px;color:light-dark(#0b6e4f,#6fd3a8);font:500 15px Roboto,Arial,sans-serif}
+.post ol{list-style:none;margin:10px 0 0 2px;color:light-dark(#666,#bbb);font-size:16px;line-height:1.9}
 </style>
 </head>
 <body>
-<header>
-  <a id="home">▶ DIY Robotics Projects Collection</a>
-  <p>👇 Explore Robotics Builds 👇</p>
+<header class="top">
+  <a class="brand" href="#" aria-label="Home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="18" rx="6" fill="#e60000"/><circle cx="11.5" cy="17" r="3" fill="#fff"/><circle cx="20.5" cy="17" r="3" fill="#fff"/><path d="M16 3v5M13 3h6" stroke="#e60000" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Aslam Hossain</span>
+  </a>
+  <form class="searchbar" id="search" role="search">
+    <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+    <button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </form>
+  <div class="spacer"></div>
 </header>
 <main id="main"></main>
 
 <script>
-// ====== EDIT ONLY THIS SECTION ======
-const AUTHOR = "Aslam Hossain";
-const FACEBOOK_PAGE = "";   // your Facebook page URL, e.g. https://www.facebook.com/yourpage
+// ===================== EDIT ONLY THIS SECTION =====================
+const CHANNEL = {
+  name: "Aslam Hossain",
+  handle: "@aslamhossain1",
+  url: "https://www.youtube.com/@aslamhossain1",
+  subscribers: "43.8K",
+  videos: "414",
+  photo: "avatar.jpg", // profile photo URL (leave "" to show initials)
+  banner: "",       // banner image URL (leave "" to use the built-in banner)
+  about: "Hi Everyone! I'm Aslam Hossain, a passionate graduate in Electronic and Telecommunication Engineering. On this channel I share DIY robotics, Arduino and ESP32 projects with full circuit diagrams and code.",
+  services: ["School, College, University Project Build", "PCB Designing and Manufacture", "Competitive Line Follower Robot Build"],
+  links: [
+    { text: "Facebook", url: "" },                                 // add your Facebook page URL
+    { text: "View Products", url: "https://wa.me/c/8801647467658" }
+  ]
+};
 
-const PRODUCTS_LINK = "https://wa.me/c/8801647467658";
-
+// One block per video (newest first). "page" is the link name: yoursite/#fire
+// codeLink = your locked sub4unlock link (shown on the page with the unlock steps).
+// github   = your repository. If there is no codeLink, the page shows a "Subscribe to Unlock"
+//            button that opens your channel and then reveals this link.
 const PROJECTS = [
   {
-    page: "fire",                 // page link: ?v=fire
-    videoId: "G9ymN5WgMB4",
+    page: "fmoAAWsK4lA",
+    videoId: "fmoAAWsK4lA",
+    category: "Line Follower",
+    date: "November 27, 2026",
+    shortTitle: "Line Follower Robot Online Simulator",
+    title: "Line Follower Robot Online Simulator | Carrier Board v1 3 Simulator",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "8BQ39fh8hhU",
+    videoId: "8BQ39fh8hhU",
+    category: "Line Follower",
+    date: "October 19, 2026",
+    shortTitle: "Introducing Carrier Board v1.3 for Line Follower Robot",
+    title: "Introducing Carrier Board v1.3 for Line Follower Robot | EasyEDA Pro",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "ChSyI-2lmIg",
+    videoId: "ChSyI-2lmIg",
+    category: "Line Follower",
+    date: "June 5, 2026",
+    shortTitle: "How to Make 8 Channel IR Sensor Array for Line Follower Robot",
+    title: "How to Make 8 Channel IR Sensor Array for Line Follower Robot | TCRT5000 Sensor Array",
+    description: "In this video, I will show you how to make an 8 Channel IR Sensor Array for a Line Follower Robot (LFR) step by step. This DIY sensor array is designed for high-speed and accurate line-following performance in robotics projects. I will explain the complete circuit connection, IR sensor placement, PCB/wiring process, calibration tips, and testing procedure to help you build your own reliable LFR sensor module.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "hVJifiIbqx4",
+    videoId: "hVJifiIbqx4",
+    category: "Arduino",
+    date: "May 30, 2026",
+    shortTitle: "How to Upload Program in STM32F103C8T6 Blue pill using Arduino IDE",
+    title: "How to Upload Program in STM32F103C8T6 Blue pill using Arduino IDE",
+    description: "In this video, I will show you how to upload a program in STM32F103C8T6 Blue Pill using Arduino IDE step by step. If you are a beginner and want to start programming STM32 microcontrollers with the Arduino environment, this tutorial will help you set up everything easily. I will explain how to install STM32 board support in Arduino IDE, select the correct board settings, install required drivers, choose the upload method, and successfully upload your first code to the STM32 Blue Pill board.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/STM32F103C8T6"
+  },
+  {
+    page: "PCI4tR7TL-0",
+    videoId: "PCI4tR7TL-0",
+    category: "Line Follower",
+    date: "May 23, 2026",
+    shortTitle: "14 Channel Sensor Array for Fast Line Follower Robot",
+    title: "14 Channel Sensor Array for Fast Line Follower Robot | Advance Line Tracking Sensor",
+    description: "In this video, I will show my 14 Channel Sensor Array for Fast Line Follower Robot, specially designed for high-speed and advanced line tracking performance. This advanced sensor array provides better accuracy, faster response, and improved stability for competitive line follower robots. The sensor system uses multiple IR sensors to detect line position precisely, making it suitable for fast line follower robots, maze-solving robots, and robotics competitions.",
+    codeLink: ""
+  },
+  {
+    page: "ZxJlQNUhv5U",
+    videoId: "ZxJlQNUhv5U",
     category: "ESP32",
-    date: "March 25, 2026",
-    shortTitle: "Fire Fighting Robot",
-    title: "How to Make a Fire Fighting Robot with WhatsApp Message Alert using ESP32",
-    description: "How to Make Fire Fighter Robot with WhatsApp Message Alert using ESP32. In this video, I will show you how to make a fire fighter robot using the ESP32 microcontroller. This autonomous robot detects fire using analog flame sensors and moves toward the source to extinguish it using a mini water pump. It also features a servo motor to spray water directionally and automatically. Most importantly, the robot sends a WhatsApp message alert when it detects fire, making it perfect for real-time fire monitoring and early warning. Whether you’re a beginner or experienced in robotics, this project is a great way to learn about ESP32, IoT, automation, and real-time alerts. Watch the full video to understand the circuit, code, and working mechanism.",
-    codeLink: "https://sub4unlock.io/pPzJx"
+    date: "April 2, 2026",
+    shortTitle: "PS4 Controlled Car using ESP32",
+    title: "PS4 Controlled Car using ESP32 | DIY PS4 Control Car",
+    description: "In this video, I’ll show you how to build a high-performance DIY RC Car controlled entirely by a PS4 Controller using the ESP32! We’ll dive into the wiring, the Bluetooth pairing process, and the code needed to turn your gaming remote into a precision robotics controller. Whether you're a beginner looking for an awesome weekend project or an electronics enthusiast wanting to master ESP32 Bluetooth connectivity, this step-by-step guide has you covered.",
+    codeLink: "",
+    github: "https://drive.google.com/file/d/1RMwhSWOkHt-hs1cH8txzbi3mgH5MbqVx/view?usp=sharing"
+  },
+  {
+    page: "97HLXIbMtd8",
+    videoId: "97HLXIbMtd8",
+    category: "ESP32",
+    date: "March 21, 2026",
+    shortTitle: "How to Use PS4 Controller with ESP32",
+    title: "How to Use PS4 Controller with ESP32 | Control Servo Motor with PS4",
+    description: "",
+    codeLink: "",
+    github: "https://drive.google.com/file/d/1RMwhSWOkHt-hs1cH8txzbi3mgH5MbqVx/view?usp=sharing"
   },
   {
     page: "gesture",
     videoId: "1niIIu9yVH4",
     category: "ESP32",
-    date: "March 25, 2026",
-    shortTitle: "Gesture Controlled Car using ESP32",
-    title: "Hand Gesture Controlled Car using ESP32 and ESP-NOW | MPU6050",
-    description: "Build a car that you control with hand gestures, using two ESP32 boards talking over ESP-NOW and an MPU6050 motion sensor.",
+    date: "February 22, 2026",
+    shortTitle: "Gesture Controlled Car using ESP32 and ESPNOW",
+    title: "Gesture Controlled Car using ESP32 and ESPNOW | MPU6050 Gesture Controlled CAR",
+    description: "In this project, I built a Hand Gesture Controlled Car using ESP32 and ESP-NOW wireless communication. The transmitter unit uses an ESP32 with an MPU6050 accelerometer and gyroscope to detect hand movements. Based on the tilt direction, control signals like forward, backward, left, and right are generated and sent wirelessly using ESP-NOW, which allows fast communication without a WiFi router.",
     codeLink: "https://sub4unlock.io/0lef3"
   },
   {
+    page: "0lYtHHOuH1k",
+    videoId: "0lYtHHOuH1k",
+    category: "Electronics",
+    date: "January 24, 2026",
+    shortTitle: "How to Control DC Motor with Encoder",
+    title: "How to Control DC Motor with Encoder | How to Use 25GA Encoder Motor",
+    description: "In this video, we explore how to control a DC motor with an encoder using the ESP32 microcontroller. This is Part-01 of a step-by-step series where we focus on understanding encoder motors and measuring encoder pulses accurately with ESP32. Encoder feedback plays a crucial role in precise motor control applications such as robotics, automation, smart vehicles, and industrial control systems.",
+    codeLink: ""
+  },
+  {
+    page: "L291jsi-tEo",
+    videoId: "L291jsi-tEo",
+    category: "Line Follower",
+    date: "January 16, 2026",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-10",
+    title: "Line Follower Robot Coding Tutorial: Part-10",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "BRLep8ZR9yg",
+    videoId: "BRLep8ZR9yg",
+    category: "Line Follower",
+    date: "January 3, 2026",
+    shortTitle: "14 Channel Line Follower Sensor Array",
+    title: "14 Channel Line Follower Sensor Array | 14 Channel Line Follower Robot | JLCPCB",
+    description: "In this video, we present a 14 Channel Line Follower Sensor Array designed for high-precision line follower robots. This advanced sensor array ensures accurate line detection even on varying line widths such as 1.5 cm, 2 cm, 2.5 cm, and 3 cm, making it ideal for competitive and research-based robotics projects. The sensor outputs stable and consistent analog values across different track colors and thicknesses, which significantly improves tracking performance and reduces noise-related errors.",
+    codeLink: ""
+  },
+  {
+    page: "52ZDO2RcJMA",
+    videoId: "52ZDO2RcJMA",
+    category: "Electronics",
+    date: "December 30, 2025",
+    shortTitle: "How to Control a DC Motor with an Encoder",
+    title: "How to Control a DC Motor with an Encoder | 25GA Encoder Motor",
+    description: "In this video, we explore how to control a DC motor with an encoder using the ESP32 microcontroller. This is Part-01 of a step-by-step series where we focus on understanding encoder motors and measuring encoder pulses accurately with ESP32. Encoder feedback plays a crucial role in precise motor control applications such as robotics, automation, smart vehicles, and industrial control systems.",
+    codeLink: ""
+  },
+  {
+    page: "pMJGLl_mtyY",
+    videoId: "pMJGLl_mtyY",
+    category: "Line Follower",
+    date: "December 25, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-09",
+    title: "Line Follower Robot Coding Tutorial: Part-09",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "wvREju1mq1o",
+    videoId: "wvREju1mq1o",
+    category: "Line Follower",
+    date: "December 5, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-08",
+    title: "Line Follower Robot Coding Tutorial: Part-08",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "gjAaN-BkSZY",
+    videoId: "gjAaN-BkSZY",
+    category: "Line Follower",
+    date: "November 15, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-07",
+    title: "Line Follower Robot Coding Tutorial: Part-07",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "DABYDmaOCkw",
+    videoId: "DABYDmaOCkw",
+    category: "Line Follower",
+    date: "October 18, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part 6",
+    title: "Line Follower Robot Coding Tutorial: Part 6",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
     page: "soccer",
-    videoId: "",                  // add the YouTube video ID
-    category: "ESP32",
-    date: "March 25, 2026",
-    shortTitle: "How to Make Soccer Bot",
+    videoId: "haEE3LMwiMA",
+    category: "Soccer Bot",
+    date: "October 5, 2025",
+    shortTitle: "How to Make Soccer Bot with FlySky Transmitter and ESP32 Arduino Program",
     title: "How to Make Soccer Bot with FlySky Transmitter and ESP32 Arduino Program",
     description: "A soccer robot controlled by a FlySky i6 transmitter and an ESP32, with three speed modes and a fail-safe that stops the motors.",
-    codeLink: ""                  // add the code link
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Soccer-BOT-ESP32_CODE-FlySky"
+  },
+  {
+    page: "Co7IOsuZCGc",
+    videoId: "Co7IOsuZCGc",
+    category: "Line Follower",
+    date: "September 20, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-05",
+    title: "Line Follower Robot Coding Tutorial: Part-05",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "3zy5EU1VXxs",
+    videoId: "3zy5EU1VXxs",
+    category: "Electronics",
+    date: "September 16, 2025",
+    shortTitle: "Test and Review High Current Dual BTS7960 Motor Driver",
+    title: "Test and Review High Current Dual BTS7960 Motor Driver | How to Use BTS7960",
+    description: "In this review and hands-on test, I explore the Dual BTS7960 motor driver, a powerful H-bridge module capable of handling up to 43 A continuous current and 5.5–27 V operating voltage.",
+    codeLink: ""
+  },
+  {
+    page: "eP1rRWSp3qE",
+    videoId: "eP1rRWSp3qE",
+    category: "Line Follower",
+    date: "August 29, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-04",
+    title: "Line Follower Robot Coding Tutorial: Part-04",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "yDXYVbEP2HU",
+    videoId: "yDXYVbEP2HU",
+    category: "Line Follower",
+    date: "August 11, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-03",
+    title: "Line Follower Robot Coding Tutorial: Part-03",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "IwFOF5iGis0",
+    videoId: "IwFOF5iGis0",
+    category: "Line Follower",
+    date: "July 31, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-02",
+    title: "Line Follower Robot Coding Tutorial: Part-02",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "y8OEoe0E2jA",
+    videoId: "y8OEoe0E2jA",
+    category: "Soccer Bot",
+    date: "July 24, 2025",
+    shortTitle: "How to Make RC Car using FlySky and ESP32 Coding",
+    title: "How to Make RC Car using FlySky and ESP32 Coding | FlySky Arduino Soccer Bot | JLCPCB",
+    description: "In this video, I’ll show you how to make a radio-controlled (RC) car using the FlySky transmitter and ESP32 microcontroller. I’ll walk you through the wiring, Arduino coding for FlySky iBus communication, motor control, and how I designed a custom PCB for this project. This project is perfect for those interested in wireless robotics and RC vehicle development. The ESP32 provides powerful control while the FlySky ensures smooth and reliable transmission.",
+    codeLink: ""
+  },
+  {
+    page: "8pCDtiZjIIE",
+    videoId: "8pCDtiZjIIE",
+    category: "Line Follower",
+    date: "July 19, 2025",
+    shortTitle: "Line Follower Robot Coding Tutorial: Part-01",
+    title: "Line Follower Robot Coding Tutorial: Part-01",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/Line-Follower-Robot-Coding-Tutorial"
+  },
+  {
+    page: "kCbziRhsq-s",
+    videoId: "kCbziRhsq-s",
+    category: "ESP32",
+    date: "June 16, 2025",
+    shortTitle: "ESPNOW RC Car using ESP32",
+    title: "ESPNOW RC Car using ESP32 | Joystick Control Remote Car using ESP32",
+    description: "In this video, I’ve built a wireless RC car using ESP32 boards and ESP-NOW communication protocol. One ESP32 is used as a joystick-controlled transmitter, while the other is installed on the car as a receiver to control motors. This setup creates a low-latency, long-range RC system without the need for Wi-Fi or Bluetooth pairing. I’ve explained the full circuit, connections, and code logic step-by-step, so you can make your own ESP32 RC car easily at home.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/ESP-NOW-RC-CAR"
+  },
+  {
+    page: "cKIs-TssoTE",
+    videoId: "cKIs-TssoTE",
+    category: "IoT",
+    date: "June 7, 2025",
+    shortTitle: "IoT Based Patient Health Monitor System using Blynk and ESP32",
+    title: "IoT Based Patient Health Monitor System using Blynk and ESP32 | MAX30100",
+    description: "In this video, I have demonstrated an IoT-based Patient Health Monitoring System using the ESP32, Blynk App, and sensors like MAX30100, DS18B20, and DHT11. This project continuously monitors heart rate, SpO2 (oxygen saturation), body temperature (in Fahrenheit), and room temperature (in Celsius). The data is sent to the Blynk app in real-time using the ESP32’s built-in Wi-Fi. This system is ideal for remote patient monitoring, home healthcare, and IoT medical applications.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "tqx0OUhFAiA",
+    videoId: "tqx0OUhFAiA",
+    category: "IoT",
+    date: "May 28, 2025",
+    shortTitle: "How to Use DS18B20 Temperature Sensor with Blynk using ESP32",
+    title: "How to Use DS18B20 Temperature Sensor with Blynk using ESP32 | Blynk IoT",
+    description: "In this tutorial, you'll learn how to use the DS18B20 waterproof digital temperature sensor with the ESP32 and monitor real-time temperature data on the Blynk IoT app. This project is perfect for remote temperature monitoring systems, home automation, and IoT-based weather stations. We'll cover circuit connection, code explanation using Arduino IDE, and how to configure the Blynk app to display temperature readings in Celsius or Fahrenheit.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "wreWRRYttnk",
+    videoId: "wreWRRYttnk",
+    category: "IoT",
+    date: "May 15, 2025",
+    shortTitle: "How to Use Pulse Oximeter MAX30100 with ESP32 and Blynk",
+    title: "How to Use Pulse Oximeter MAX30100 with ESP32 and Blynk | Heart Rate & SpO2 Monitoring IoT Project",
+    description: "In this IoT project tutorial, learn how to interface the MAX30100 pulse oximeter sensor with ESP32 and monitor real-time heart rate (BPM) and SpO2 levels using the Blynk IoT app. This project is ideal for healthcare monitoring systems and wearable tech. We’ll guide you step-by-step from wiring the MAX30100 sensor, coding the ESP32, to setting up the Blynk interface for live data display.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "fire",
+    videoId: "G9ymN5WgMB4",
+    category: "IoT",
+    date: "May 5, 2025",
+    shortTitle: "How to Make a Fire Fighting Robot with WhatsApp Message Alert using ESP32",
+    title: "How to Make a Fire Fighting Robot with WhatsApp Message Alert using ESP32",
+    description: "How to Make Fire Fighter Robot with WhatsApp Message Alert using ESP32. In this video, I will show you how to make a fire fighter robot using the ESP32 microcontroller. This autonomous robot detects fire using analog flame sensors and moves toward the source to extinguish it using a mini water pump. It also features a servo motor to spray water directionally and automatically. Most importantly, the robot sends a WhatsApp message alert when it detects fire, making it perfect for real-time fire monitoring and early warning. Whether you’re a beginner or experienced in robotics, this project is a great way to learn about ESP32, IoT, automation, and real-time alerts. Watch the full video to understand the circuit, code, and working mechanism.",
+    codeLink: "https://sub4unlock.io/pPzJx"
+  },
+  {
+    page: "3QNRMYMNqGE",
+    videoId: "3QNRMYMNqGE",
+    category: "Electronics",
+    date: "May 1, 2025",
+    shortTitle: "DIY Dual Motor Driver using L293D IC",
+    title: "DIY Dual Motor Driver using L293D IC | How to Make L293D IC Based Dual Motor Driver",
+    description: "In this video, learn how to make a dual motor driver using the L293D IC. This simple and budget-friendly DIY project is perfect for controlling two DC motors in your robotics or electronics applications. Whether you're a beginner or an enthusiast, this step-by-step guide covers the full schematic, components list, wiring, and testing of the L293D-based dual motor driver circuit. Watch the full video to understand the working principle of the L293D motor driver and how you can build your own at home!",
+    codeLink: ""
+  },
+  {
+    page: "KefhStxTNzw",
+    videoId: "KefhStxTNzw",
+    category: "IoT",
+    date: "April 25, 2025",
+    shortTitle: "IoT Weather Monitor System using DHT11 and ESP32",
+    title: "IoT Weather Monitor System using DHT11 and ESP32 | How to Use DHT11 Sensor",
+    description: "In this video, I’ll show you how to create an IoT-based Weather Station using a DHT11 temperature and humidity sensor with ESP32 or ESP8266. The project includes building a real-time web server that displays live temperature and humidity readings on any device connected to the same WiFi network. This tutorial is beginner-friendly and perfect for students, hobbyists, or anyone getting started with IoT projects.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "C35hyZsYQmE",
+    videoId: "C35hyZsYQmE",
+    category: "Soccer Bot",
+    date: "April 20, 2025",
+    shortTitle: "How to Build ESP32 Soccer Robot",
+    title: "How to Build ESP32 Soccer Robot | Bluetooth Control + WiFi Access Point",
+    description: "In this video, I'll show you how to build a mini robot soccer bot that uses the ESP32 for both Bluetooth and WiFi control. This project is ideal for those interested in diy tech, demonstrating how the ESP32's integrated wireless features simplify the creation of a remote control system.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/ESP32-Board-LInk/blob/main/README.md"
+  },
+  {
+    page: "l3owu0W4enw",
+    videoId: "l3owu0W4enw",
+    category: "Soccer Bot",
+    date: "April 13, 2025",
+    shortTitle: "How to Make RC CAR using nRF24L01 and Arduino",
+    title: "How to Make RC CAR using nRF24L01 and Arduino | How to Make Mini Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "d-tyXLo50XI",
+    videoId: "d-tyXLo50XI",
+    category: "Competition",
+    date: "April 8, 2025",
+    shortTitle: "Robo Soccer Bot Competition 2025",
+    title: "Robo Soccer Bot Competition 2025 | How to Play Robo Soccer Competition",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "PGhLLaqe5iY",
+    videoId: "PGhLLaqe5iY",
+    category: "Arduino",
+    date: "April 3, 2025",
+    shortTitle: "How to Make RC Transmitter and Receiver using nRF24L01 and Arduino",
+    title: "How to Make RC Transmitter and Receiver using nRF24L01 and Arduino | DIY RC Remote",
+    description: "Want to build your own RC Transmitter and Receiver using nRF24L01 and Arduino? In this DIY tutorial, I’ll guide you through the entire process of creating a wireless remote control system for your RC projects. This tutorial covers wiring the nRF24L01 module, writing and uploading the Arduino code, and testing the communication between the transmitter and receiver. Whether you're working on an RC car, boat, or drone, this project will help you develop a reliable long-range remote control system.",
+    codeLink: ""
+  },
+  {
+    page: "kMYF3pop2Ls",
+    videoId: "kMYF3pop2Ls",
+    category: "Arduino",
+    date: "March 30, 2025",
+    shortTitle: "How to Install Proteus Professional 8.9 and Arduino Library in Proteus",
+    title: "How to Install Proteus Professional 8.9 and Arduino Library in Proteus",
+    description: "In this video, I will show you how to install Proteus Professional 8.9 and add the Arduino library for circuit simulation. This step-by-step tutorial covers downloading, installing, and configuring Proteus, as well as integrating the Arduino library to simulate microcontroller-based projects. If you're an electronics student, hobbyist, or engineer looking to design and test circuits using Proteus, this video will help you get started easily.",
+    codeLink: ""
+  },
+  {
+    page: "JZA8pXuqoZ8",
+    videoId: "JZA8pXuqoZ8",
+    category: "Competition",
+    date: "March 23, 2025",
+    shortTitle: "Robo Soccer Competition 2025 at Southern University Bangladesh",
+    title: "Robo Soccer Competition 2025 at Southern University Bangladesh | EEE Fest 2.0",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "0v62nNoDOc0",
+    videoId: "0v62nNoDOc0",
+    category: "Arduino",
+    date: "March 20, 2025",
+    shortTitle: "How To Use nRF24L01 with Arduino",
+    title: "How To Use nRF24L01 with Arduino | Wireless Transmitter and Receiver using nRF24L01",
+    description: "In this video, I will show you how to use the nRF24L01 wireless transceiver module with Arduino for wireless communication. This step-by-step tutorial covers the wiring, code, and troubleshooting tips to help you establish seamless data transmission between two Arduino boards using the nRF24L01 module. Whether you're working on an RC project, IoT application, or wireless sensor network, this guide will give you a solid foundation to start using the nRF24L01.",
+    codeLink: ""
+  },
+  {
+    page: "wfboWWB2VBU",
+    videoId: "wfboWWB2VBU",
+    category: "Electronics",
+    date: "March 12, 2025",
+    shortTitle: "How to Make RC Car using FlySky i6 Transmitter",
+    title: "How to Make RC Car using FlySky i6 Transmitter | DIY Remote Control Car",
+    description: "In this video, I will show you how to make an RC car using the FlySky i6 transmitter and receiver. This DIY remote control car project includes a step-by-step guide on wiring, coding, and setting up the FlySky i6 for smooth control. Whether you're a beginner or an RC enthusiast, this video will help you understand how to build and control an RC car using a professional-grade transmitter.",
+    codeLink: ""
+  },
+  {
+    page: "nCcb5FTXvok",
+    videoId: "nCcb5FTXvok",
+    category: "Electronics",
+    date: "March 4, 2025",
+    shortTitle: "How to Use TB6612FNG H-Bridge Motor Driver",
+    title: "How to Use TB6612FNG H-Bridge Motor Driver | TB6612FNG Better Than L298N?",
+    description: "In this video, I will show you how to use the TB6612FNG H-Bridge Motor Driver, a more efficient alternative to the L298N motor driver. You will learn about its circuit diagram, wiring, and Arduino code, along with a comparison between TB6612FNG vs L298N in terms of power efficiency, heat dissipation, and motor control performance. This motor driver is widely used in robotics, DIY projects, and automation due to its low voltage drop and high current handling.",
+    codeLink: ""
+  },
+  {
+    page: "xKVgNyKLqOI",
+    videoId: "xKVgNyKLqOI",
+    category: "Competition",
+    date: "March 2, 2025",
+    shortTitle: "Line Following Robot Competition",
+    title: "Line Following Robot Competition | LFR",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "93t9_Z5AGHg",
+    videoId: "93t9_Z5AGHg",
+    category: "Competition",
+    date: "February 25, 2025",
+    shortTitle: "Robo Soccer Bot Competition 2025 at Southern University Bangladesh",
+    title: "Robo Soccer Bot Competition 2025 at Southern University Bangladesh | EEE Fest 2.0",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "sjBVZPuN0WQ",
+    videoId: "sjBVZPuN0WQ",
+    category: "IoT",
+    date: "February 21, 2025",
+    shortTitle: "IoT Based Smart Electricity Energy Meter using ESP32 and Blynk Application",
+    title: "IoT Based Smart Electricity Energy Meter using ESP32 and Blynk Application",
+    description: "This video showcases an IoT-based smart electricity energy meter using the ESP32 WiFi module and the Blynk application for real-time monitoring and control. The system allows users to track voltage, current, power consumption, and energy usage remotely via a smartphone. With a user-friendly interface, this smart energy meter provides insights into power consumption trends, helping to reduce electricity costs and optimize energy usage.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "EYKR3N-42oU",
+    videoId: "EYKR3N-42oU",
+    category: "Competition",
+    date: "February 19, 2025",
+    shortTitle: "Line Following Robot Competition in Bangladesh",
+    title: "Line Following Robot Competition in Bangladesh | LFR Competition 2025",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "XndqALsvrDY",
+    videoId: "XndqALsvrDY",
+    category: "Competition",
+    date: "February 16, 2025",
+    shortTitle: "Mini Soccer Bot Competition in Bangladesh",
+    title: "Mini Soccer Bot Competition in Bangladesh | Robo Soccer Competition 2025",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "b2C85utpeOw",
+    videoId: "b2C85utpeOw",
+    category: "Soccer Bot",
+    date: "February 4, 2025",
+    shortTitle: "How to Make Soccer Bot using FlySky Transmitter",
+    title: "How to Make Soccer Bot using FlySky Transmitter | How to Make Robo Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "qm-69cL_sK0",
+    videoId: "qm-69cL_sK0",
+    category: "Electronics",
+    date: "January 30, 2025",
+    shortTitle: "Control Speed and Direction of DC Motor with FlySky Transmitter using BTS7960 and 20A Brushed ESC",
+    title: "Control Speed and Direction of DC Motor with FlySky Transmitter using BTS7960 and 20A Brushed ESC",
+    description: "In this video, learn how to control the speed and direction of a DC motor using a FlySky transmitter and receiver, BTS7960 motor driver, and a 20A brushed ESC. This detailed tutorial walks you through the setup process, wiring connections, and coding required to achieve precise motor control for robotics and RC projects.",
+    codeLink: ""
+  },
+  {
+    page: "oVLwG6hQY8o",
+    videoId: "oVLwG6hQY8o",
+    category: "IoT",
+    date: "January 20, 2025",
+    shortTitle: "IoT Based Water Level Monitoring system using ESP32 Blynk and Ultrasonic Sensor",
+    title: "IoT Based Water Level Monitoring system using ESP32 Blynk and Ultrasonic Sensor",
+    description: "In this video, I demonstrate how to build an IoT-based water level monitoring system using the ESP32 WiFi module, Blynk app, and an ultrasonic sensor. This project allows real-time water level tracking on your smartphone, making it ideal for water tanks, reservoirs, and flood monitoring systems. I explain the complete circuit design, coding, and Blynk app setup to help you create a smart, efficient water level monitoring solution.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "9V68nF87Nw0",
+    videoId: "9V68nF87Nw0",
+    category: "Competition",
+    date: "January 16, 2025",
+    shortTitle: "Soccer Bot Competition in KUET Bit Fest 2025",
+    title: "Soccer Bot Competition in KUET Bit Fest 2025 | Team Turbo Gameplay",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "vdgVQcQ8WrI",
+    videoId: "vdgVQcQ8WrI",
+    category: "ESP32",
+    date: "January 11, 2025",
+    shortTitle: "ESP32 CAM Module Code Upload using Arduino",
+    title: "ESP32 CAM Module Code Upload using Arduino | How to Use ESP32 CAM Module",
+    description: "In this video, I will guide you through the complete process of uploading code to the ESP32 CAM module using the Arduino IDE. From setting up the Arduino IDE, installing necessary libraries, and connecting the ESP32 CAM module to your computer, to troubleshooting common errors, this tutorial covers it all!",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "OLP7QZmBaLo",
+    videoId: "OLP7QZmBaLo",
+    category: "Competition",
+    date: "January 6, 2025",
+    shortTitle: "Line Following Robot Competition in Bangladesh",
+    title: "Line Following Robot Competition in Bangladesh | LFR Competition in KUET Bit Fest 2025",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "6mGqnvW-adc",
+    videoId: "6mGqnvW-adc",
+    category: "IoT",
+    date: "January 4, 2025",
+    shortTitle: "How to Use Current Sensor with ESP32 and Blynk",
+    title: "How to Use Current Sensor with ESP32 and Blynk | ACS712 Current Sensor",
+    description: "Learn how to use the ACS712 current sensor with ESP32 and Blynk in this step-by-step tutorial. This video explains how to measure current using the ACS712 sensor, process the data with an ESP32 microcontroller, and display real-time readings on the Blynk app. We'll cover wiring connections, coding, and app setup to ensure you can successfully implement this project.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "YTlxOkyub9c",
+    videoId: "YTlxOkyub9c",
+    category: "IoT",
+    date: "December 29, 2024",
+    shortTitle: "Soil Moisture Monitor using ESP32 and Blynk App",
+    title: "Soil Moisture Monitor using ESP32 and Blynk App | Soil Moisture Sensor with ESP32",
+    description: "Discover how to build a Soil Moisture Monitor using an ESP32 microcontroller and the Blynk App! This DIY project demonstrates a simple yet powerful system to monitor soil moisture levels in real time, ensuring your plants are always well-hydrated.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "Vta6s_giQrQ",
+    videoId: "Vta6s_giQrQ",
+    category: "IoT",
+    date: "December 14, 2024",
+    shortTitle: "How to Make IoT Based Digital Weight Machine using Load Cell HX711 and ESP32",
+    title: "How to Make IoT Based Digital Weight Machine using Load Cell HX711 and ESP32 | using Blynk IoT App",
+    description: "Learn how to create an IoT-based weight scale using a Load Cell HX711 module and ESP32! This video demonstrates step-by-step how to measure weight and send the data to the Blynk IoT App, enabling real-time monitoring from anywhere.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "HJr6vSofdE8",
+    videoId: "HJr6vSofdE8",
+    category: "Arduino",
+    date: "December 9, 2024",
+    shortTitle: "How to Make Arduino on a Breadboard",
+    title: "How to Make Arduino on a Breadboard | How to Load Program in ATmega328P Microcontroller",
+    description: "In this video, I’ll show you how to create a standalone Arduino on a breadboard using an ATmega328P microcontroller. Learn how to set up the circuit, burn the bootloader, and load your Arduino sketches directly onto the ATmega328P chip. This step-by-step guide is perfect for DIY electronics enthusiasts looking to save space and customize their projects.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/Arduino-Project/tree/main/How%20to%20Make%20Arduino%20on%20a%20Breadboard"
+  },
+  {
+    page: "ygkfQ1xod4E",
+    videoId: "ygkfQ1xod4E",
+    category: "Line Follower",
+    date: "December 5, 2024",
+    shortTitle: "Line Following Robot Full Kit",
+    title: "Line Following Robot Full Kit | Line Following Robot Components",
+    description: "Explore the full kit of components required to build a line-following robot. In this video, I'll guide you through the essential hardware, including motors, sensors, microcontrollers, and other accessories.",
+    codeLink: ""
+  },
+  {
+    page: "XAOo8DEbvck",
+    videoId: "XAOo8DEbvck",
+    category: "Arduino",
+    date: "November 28, 2024",
+    shortTitle: "How to Use Multiplexer with Arduino to Take Value From 12 Channel IR Sensor",
+    title: "How to Use Multiplexer with Arduino to Take Value From 12 Channel IR Sensor | CD74HC4067 MUX",
+    description: "Learn how to expand your Arduino's input capabilities using the CD74HC4067 multiplexer! In this tutorial, I demonstrate how to connect a 12-channel IR sensor to an Arduino using a CD74HC4067 MUX. You'll see how to read multiple sensor values efficiently, reduce pin usage, and streamline your projects.",
+    codeLink: ""
+  },
+  {
+    page: "LaOmCM-d4z0",
+    videoId: "LaOmCM-d4z0",
+    category: "Competition",
+    date: "November 24, 2024",
+    shortTitle: "Robo Soccer Competition in Bangladesh 2024",
+    title: "Robo Soccer Competition in Bangladesh 2024 | Team Robo Bot v3.0",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "heDUn-9a-r0",
+    videoId: "heDUn-9a-r0",
+    category: "Competition",
+    date: "November 13, 2024",
+    shortTitle: "Robo Soccer Bot Competition in Bangladesh 2024",
+    title: "Robo Soccer Bot Competition in Bangladesh 2024 | Team Robo Bot v3",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "GCWbdGfiHgo",
+    videoId: "GCWbdGfiHgo",
+    category: "IoT",
+    date: "November 8, 2024",
+    shortTitle: "Fire Alert Notification in WhatsApp using ESP32",
+    title: "Fire Alert Notification in WhatsApp using ESP32 | ESP32 Alert Message Sending in WhatsApp",
+    description: "In this project, we demonstrate how to build a fire-detecting robot that sends an alert notification to WhatsApp using the ESP32. The robot is equipped with flame sensors to detect fire and autonomously moves toward the source. Once the fire is detected, the ESP32 sends a real-time alert to WhatsApp, allowing quick responses. The robot also features a water-spraying system to extinguish the fire.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "W5Hn-TuHA40",
+    videoId: "W5Hn-TuHA40",
+    category: "Arduino",
+    date: "October 30, 2024",
+    shortTitle: "How to Make Obstacle Avoiding Robot",
+    title: "How to Make Obstacle Avoiding Robot | DIY Obstacle Avoiding Car using Arduino",
+    description: "In this video, we’ll show you how to build a DIY obstacle-avoiding robot using an Arduino. This project is perfect for beginners and tech enthusiasts who want to explore the basics of robotics, electronics, and programming. We’ll guide you through the components you need, the wiring, coding, and how to make your robot detect and avoid obstacles.",
+    codeLink: ""
+  },
+  {
+    page: "IvYxS902DTI",
+    videoId: "IvYxS902DTI",
+    category: "Soccer Bot",
+    date: "October 17, 2024",
+    shortTitle: "Robo Race Robot using FlySky Transmitter",
+    title: "Robo Race Robot using FlySky Transmitter | How to Make Robo Racing Bot without Arduino and ESC",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "GlXj5FjV0CY",
+    videoId: "GlXj5FjV0CY",
+    category: "Arduino",
+    date: "October 15, 2024",
+    shortTitle: "How to Interface LDR Sensor with PIC Microcontroller",
+    title: "How to Interface LDR Sensor with PIC Microcontroller | PIC16F877A Microcontroller Tutorial",
+    description: "In this video, we'll guide you through the process of interfacing an LDR (Light Dependent Resistor) sensor with a PIC16F877A microcontroller. We'll cover the circuit connections, coding, and step-by-step instructions to read light intensity values using the LDR sensor.",
+    codeLink: "",
+    github: "https://drive.google.com/file/d/1z-I0F5Gs9tddf9LuYLB2ib4DMcru7kgb/view?usp=sharing"
+  },
+  {
+    page: "DmtRgVtOls0",
+    videoId: "DmtRgVtOls0",
+    category: "Competition",
+    date: "October 12, 2024",
+    shortTitle: "Typical Line Following Robot Competition in Bangladesh",
+    title: "Typical Line Following Robot Competition in Bangladesh | LFR Competition",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "yXJhAJ_3WCk",
+    videoId: "yXJhAJ_3WCk",
+    category: "Arduino",
+    date: "October 7, 2024",
+    shortTitle: "Control DC Motor using FlySky without Brushed ESC and Arduino",
+    title: "Control DC Motor using FlySky without Brushed ESC and Arduino | Brushed ESC Using Servo and BTS7960",
+    description: "In this video, I'll show you how to control a DC motor using a FlySky transmitter without needing a traditional brushed ESC or Arduino. Instead, we'll use a simple setup with the BTS7960 motor driver and a servo. This method simplifies the process of controlling brushed motors in DIY projects, like RC cars, boats, and robotics.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/Flysky_BTS_Arduino_SoccerBOT/blob/main/Flysky_BTS_Arduino_SoccerBOT/Circuit-Diagram.jpg"
+  },
+  {
+    page: "KqhWn4iua1E",
+    videoId: "KqhWn4iua1E",
+    category: "Competition",
+    date: "October 3, 2024",
+    shortTitle: "Robo Soccer Bot Competition in BANGLADESH",
+    title: "Robo Soccer Bot Competition in BANGLADESH | Soccer Competition 2024",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "qwV1asq4Fqc",
+    videoId: "qwV1asq4Fqc",
+    category: "Line Follower",
+    date: "September 30, 2024",
+    shortTitle: "Advance Line Follower Robot with Obstacle Avoidance and OLED Display",
+    title: "Advance Line Follower Robot with Obstacle Avoidance and OLED Display | Line Following Robot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "vDNnIZpQpOU",
+    videoId: "vDNnIZpQpOU",
+    category: "Arduino",
+    date: "September 25, 2024",
+    shortTitle: "How to Use PIC Microcontroller",
+    title: "How to Use PIC Microcontroller | How to Write and Upload Program in PIC Microcontroller",
+    description: "In this tutorial, we dive into the world of PIC microcontrollers, specifically focusing on the popular PIC16F877A. Learn how to set up the environment, write code, and upload programs to the microcontroller using MPLAB and a PICkit programmer.",
+    codeLink: "",
+    github: "https://drive.google.com/file/d/1z-I0F5Gs9tddf9LuYLB2ib4DMcru7kgb/view?usp=sharing"
+  },
+  {
+    page: "ItVHFP_q614",
+    videoId: "ItVHFP_q614",
+    category: "Electronics",
+    date: "September 17, 2024",
+    shortTitle: "How to Use iMax B6 Balance Charger",
+    title: "How to Use iMax B6 Balance Charger | How to Charge 3S LiPo Battery",
+    description: "In this video, I’ll walk you through the complete process of using the iMax B6 Balance Charger to safely charge your 3S LiPo battery. Whether you’re a beginner or experienced, this guide will help you understand the essential steps, settings, and precautions needed for efficient charging.",
+    codeLink: ""
+  },
+  {
+    page: "gdlm83MlUMk",
+    videoId: "gdlm83MlUMk",
+    category: "Electronics",
+    date: "September 14, 2024",
+    shortTitle: "How to Take Ultrasonic Sensor Value using Only ONE Digital Pin",
+    title: "How to Take Ultrasonic Sensor Value using Only ONE Digital Pin | Digital Distance Meter",
+    description: "In this tutorial, you'll learn to take readings from an ultrasonic sensor using just ONE digital pin! This efficient setup makes it easy to measure distance while minimizing the number of pins used. I'll walk you through the wiring, code, and everything you need to create your digital distance meter.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/Distance-Meter"
+  },
+  {
+    page: "xNLITb0Wcoc",
+    videoId: "xNLITb0Wcoc",
+    category: "IoT",
+    date: "September 7, 2024",
+    shortTitle: "How to Control LED Light Using Whats App Message and ESP32",
+    title: "How to Control LED Light Using Whats App Message and ESP32",
+    description: "In this video, I’ll show you how to control an LED light using WhatsApp messages with the help of the ESP32 microcontroller. We’ll walk through the entire process, from setting up the hardware to writing the code, and connecting it to your phone through WhatsApp.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "JpUWVUmDFVQ",
+    videoId: "JpUWVUmDFVQ",
+    category: "Arduino",
+    date: "September 1, 2024",
+    shortTitle: "How to Use BTS7960 Motor Driver with Arduino",
+    title: "How to Use BTS7960 Motor Driver with Arduino | Control High Current DC Motor using 43A BTS7960",
+    description: "In this video, I'll show you how to use the BTS7960 Motor Driver with an Arduino to control high-current DC motors. The BTS7960 is a powerful motor driver capable of handling up to 43A, making it perfect for projects that require controlling large motors. I'll walk you through the wiring, coding, and testing process to get your motor running smoothly.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/BTS7960-Motor-Driver"
+  },
+  {
+    page: "zi0IK15ilxI",
+    videoId: "zi0IK15ilxI",
+    category: "ESP32",
+    date: "August 27, 2024",
+    shortTitle: "ESPNOW Wireless Transmitter Receiver using ESP32",
+    title: "ESPNOW Wireless Transmitter Receiver using ESP32 | DIY 4 Channel Transmitter and Receiver",
+    description: "In this video, I'll guide you through the process of creating a 4-channel wireless transmitter and receiver using the ESP32 and ESPNOW protocol. This step-by-step tutorial covers everything you need to know, from setting up the hardware to programming the ESP32 modules.",
+    codeLink: ""
+  },
+  {
+    page: "ac5CR_bBg74",
+    videoId: "ac5CR_bBg74",
+    category: "IoT",
+    date: "August 21, 2024",
+    shortTitle: "RFID Attendance System using ESP32 and Google Sheet",
+    title: "RFID Attendance System using ESP32 and Google Sheet | Smart IoT Attendance System",
+    description: "In this video, we’ll guide you through creating an RFID-based attendance system using the ESP32 microcontroller, seamlessly integrated with Google Sheets for real-time data logging. This project is perfect for those looking to automate attendance tracking for schools, offices, or events.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "enuQ4OB1sns",
+    videoId: "enuQ4OB1sns",
+    category: "Arduino",
+    date: "August 14, 2024",
+    shortTitle: "Password Based Security System Using Arduino and Matrix Keypad",
+    title: "Password Based Security System Using Arduino and Matrix Keypad | Password Protected ON OFF System",
+    description: "In this video, we'll guide you through building a password-based security system using Arduino. This project allows you to control an ON/OFF system with a password, adding an extra layer of security to your electronics. We'll walk you through the components needed, the circuit diagram, and the code required to bring this project to life.",
+    codeLink: ""
+  },
+  {
+    page: "IfB1w85Z2iE",
+    videoId: "IfB1w85Z2iE",
+    category: "ESP32",
+    date: "August 7, 2024",
+    shortTitle: "Surveillance Camera Car Using ESP32 CAM Module",
+    title: "Surveillance Camera Car Using ESP32 CAM Module | ESP32 Surveillance Camera Car",
+    description: "Discover how to create an ESP32 surveillance camera car. In this video, we’ll guide you through the step-by-step process of building a spy camera car using the ESP32 CAM Module. You'll learn how to assemble the car, set up the camera, and control it remotely.",
+    codeLink: ""
+  },
+  {
+    page: "Wyr1T61f3pY",
+    videoId: "Wyr1T61f3pY",
+    category: "Line Follower",
+    date: "July 27, 2024",
+    shortTitle: "How to Code for Line Following Sensor Array",
+    title: "How to Code for Line Following Sensor Array | Coding Guide for Line Following Sensor Array",
+    description: "Learn how to use a line following sensor array to create precise and efficient line-following robots! This guide covers everything from setting up the sensor array to coding it. Whether you're a beginner or an experienced robotics enthusiast, this video will help you understand the fundamentals of line following sensors, calibration, and implementation.",
+    codeLink: ""
+  },
+  {
+    page: "zM0XZ_h7azQ",
+    videoId: "zM0XZ_h7azQ",
+    category: "IoT",
+    date: "July 18, 2024",
+    shortTitle: "Relay Control using ESP32 Web Server",
+    title: "Relay Control using ESP32 Web Server | Control Home Appliance using IoT",
+    description: "",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "93Lf3Dyxx60",
+    videoId: "93Lf3Dyxx60",
+    category: "Electronics",
+    date: "July 10, 2024",
+    shortTitle: "How to Make Power Bank from Old Laptop Battery",
+    title: "How to Make Power Bank from Old Laptop Battery | DIY Portable Power Bank",
+    description: "Transform your old laptop battery into a powerful, portable power bank with this easy DIY project! In this step-by-step tutorial, we’ll show you how to repurpose an old laptop battery to create a reliable power bank that you can take anywhere.",
+    codeLink: ""
+  },
+  {
+    page: "g9Q0wBy_qkE",
+    videoId: "g9Q0wBy_qkE",
+    category: "Arduino",
+    date: "June 20, 2024",
+    shortTitle: "Servo Motor Controlling With MPU6050 Sensor and Arduino",
+    title: "Servo Motor Controlling With MPU6050 Sensor and Arduino | MPU6050 Gyroscope Sensor",
+    description: "In this tutorial, we'll show you how to control a servo motor using the MPU6050 gyroscope sensor and an Arduino. Follow along as we guide you through the wiring, coding, and setup process to achieve smooth and precise servo motor movements based on gyroscopic data.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/Servo-Motor-MPU6050"
+  },
+  {
+    page: "f4kd-fPUJEc",
+    videoId: "f4kd-fPUJEc",
+    category: "ESP32",
+    date: "June 16, 2024",
+    shortTitle: "How to Setup ESP32 Camera Module With ESP32-CAM-MB Micro USB",
+    title: "How to Setup ESP32 Camera Module With ESP32-CAM-MB Micro USB | Programming ESP32 CAM",
+    description: "In this tutorial, we'll guide you through the step-by-step process of setting up the ESP32 Camera Module with the ESP32-CAM-MB Micro USB programmer. We'll cover everything from connecting the hardware to uploading your first sketch, ensuring you get your ESP32-CAM up and running in no time.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "VKLjc-xWtXY",
+    videoId: "VKLjc-xWtXY",
+    category: "Competition",
+    date: "June 5, 2024",
+    shortTitle: "Soccer Bot Competition",
+    title: "Soccer Bot Competition | Robo Soccer Bot | How to Play with Robo Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "wW8Lb6Ovnv4",
+    videoId: "wW8Lb6Ovnv4",
+    category: "IoT",
+    date: "May 22, 2024",
+    shortTitle: "Temperature and Humidity Monitoring using DHT11 Sensor and Blynk IoT App",
+    title: "Temperature and Humidity Monitoring using DHT11 Sensor and Blynk IoT App | ESP8266 Blynk IoT",
+    description: "In this video, we demonstrate how to create a temperature and humidity monitoring system using the DHT11 sensor and the Blynk IoT app. This project is perfect for beginners looking to explore the world of IoT and smart home automation. We guide you through the setup process, from connecting the DHT11 sensor to your microcontroller to configuring the Blynk app for real-time data visualization.",
+    codeLink: "",
+    github: "https://github.com/mdaslamhossain3825-glitch/IoT-Project-Using-ESP32-ESP8266"
+  },
+  {
+    page: "stygXlLSs04",
+    videoId: "stygXlLSs04",
+    category: "Soccer Bot",
+    date: "May 9, 2024",
+    shortTitle: "How to Make Robo Soccer Bot using ESP32",
+    title: "How to Make Robo Soccer Bot using ESP32 | ESP32 Bluetooth Control Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "wPO15xPghzI",
+    videoId: "wPO15xPghzI",
+    category: "Electronics",
+    date: "April 28, 2024",
+    shortTitle: "Automatic Car Parking System and Traffic Control",
+    title: "Automatic Car Parking System and Traffic Control | School Project Showcase | Science Project",
+    description: "In this video, we present our school project focusing on an Automatic Car Parking System and Traffic Control. Watch as we demonstrate how our system manages parking spaces and regulates traffic flow using sensors and automated gates.",
+    codeLink: ""
+  },
+  {
+    page: "sK24LOWeVZE",
+    videoId: "sK24LOWeVZE",
+    category: "Line Follower",
+    date: "April 20, 2024",
+    shortTitle: "Menu Navigation System For Line Follower Robot",
+    title: "Menu Navigation System For Line Follower Robot | Menu Navigation using OLED Display",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "AVE1QM0Vac8",
+    videoId: "AVE1QM0Vac8",
+    category: "Line Follower",
+    date: "April 16, 2024",
+    shortTitle: "Fast Line Follower Robot using 5 Channel IR Sensor and PID: Step-by-Step Tutorial",
+    title: "Fast Line Follower Robot using 5 Channel IR Sensor and PID: Step-by-Step Tutorial",
+    description: "In this tutorial, learn how to construct a high-speed PID Line Follower Robot utilizing a 5 Channel IR Sensor setup. Follow along as we guide you through each step, from assembling the hardware to programming the PID control algorithm.",
+    codeLink: ""
+  },
+  {
+    page: "XHLV4rTvCJk",
+    videoId: "XHLV4rTvCJk",
+    category: "Soccer Bot",
+    date: "April 9, 2024",
+    shortTitle: "RC Robo Race Robot using FlySky Transmitter",
+    title: "RC Robo Race Robot using FlySky Transmitter | No Arduino, No ESC Required",
+    description: "In this tutorial, learn how to create your own RC Robo Race Robot using a FlySky transmitter. You'll discover step-by-step instructions on assembling a high-speed racing bot without the need for Arduino or ESC (Electronic Speed Controller).",
+    codeLink: ""
+  },
+  {
+    page: "ejfnnWlgrCI",
+    videoId: "ejfnnWlgrCI",
+    category: "Electronics",
+    date: "March 29, 2024",
+    shortTitle: "DIY 12v Battery Pack 6Ah",
+    title: "DIY 12v Battery Pack 6Ah | High Capacity 12v Battery Pack Making",
+    description: "In this tutorial, learn how to create a powerful 12V battery pack with a capacity of 6Ah for your DIY projects. We'll walk you through the process from start to finish, detailing each step and providing useful tips along the way.",
+    codeLink: ""
+  },
+  {
+    page: "Wp0Zy3yF0oQ",
+    videoId: "Wp0Zy3yF0oQ",
+    category: "Competition",
+    date: "March 23, 2024",
+    shortTitle: "Line Follower Robot Competition 2024",
+    title: "Line Follower Robot Competition 2024 | Fast LFR Competition in Bangladesh",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "7vuAqcf_HjQ",
+    videoId: "7vuAqcf_HjQ",
+    category: "Line Follower",
+    date: "March 20, 2024",
+    shortTitle: "DIY 5 Channel IR Sensor Array For Line Follower Robot",
+    title: "DIY 5 Channel IR Sensor Array For Line Follower Robot | Best IR Sensor For Line Follower Robot",
+    description: "In this step-by-step tutorial, learn how to create an Infrared (IR) Sensor Array using TCRT5000L sensors. Explore the principles behind IR sensors and discover how to assemble and calibrate multiple TCRT5000L units to build a versatile sensor array.",
+    codeLink: ""
+  },
+  {
+    page: "S05KutbNJ4A",
+    videoId: "S05KutbNJ4A",
+    category: "Competition",
+    date: "March 16, 2024",
+    shortTitle: "Line Follower Robot Race Competition 2024",
+    title: "Line Follower Robot Race Competition 2024 | Fast LFR Competition in Bangladesh",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "nd-Pnnmnu04",
+    videoId: "nd-Pnnmnu04",
+    category: "Soccer Bot",
+    date: "March 11, 2024",
+    shortTitle: "How to Make Soccer Bot using Brushed ESC and FlySky Transmitter",
+    title: "How to Make Soccer Bot using Brushed ESC and FlySky Transmitter | Robo Soccer Bot",
+    description: "In this tutorial, we'll walk you through the simple steps to create your very own Robo Soccer Bot using Brushed ESC (Electronic Speed Controller). From selecting the right components to assembling and programming your bot, we've got you covered.",
+    codeLink: ""
+  },
+  {
+    page: "YPLLPCuEBhk",
+    videoId: "YPLLPCuEBhk",
+    category: "Competition",
+    date: "March 8, 2024",
+    shortTitle: "Robo Soccer Bot Competition 2024",
+    title: "Robo Soccer Bot Competition 2024 | Soccer Robot at Premier University Chittagong",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "ENRFh83hHM8",
+    videoId: "ENRFh83hHM8",
+    category: "Arduino",
+    date: "February 1, 2024",
+    shortTitle: "Arduino Joystick Control Bluetooth Car Using HC-05 Master and Slave",
+    title: "Arduino Joystick Control Bluetooth Car Using HC-05 Master and Slave",
+    description: "In this step-by-step tutorial, learn how to implement Arduino Joystick control for a Bluetooth car using HC-05 modules in both Master and Slave modes. Watch as we guide you through setting up the hardware, programming the Arduino, and establishing a wireless connection between the joystick and the car.",
+    codeLink: ""
+  },
+  {
+    page: "gxoFwbduTOc",
+    videoId: "gxoFwbduTOc",
+    category: "Soccer Bot",
+    date: "January 22, 2024",
+    shortTitle: "How to Make Soccer Bot using FlySky FS-i6 Transmitter and BTS7960 Motor Driver",
+    title: "How to Make Soccer Bot using FlySky FS-i6 Transmitter and BTS7960 Motor Driver",
+    description: "In this tutorial, we'll guide you through building your very own Robo Soccer Bot using the FlySky FS-i6 Transmitter and BTS7960 Motor Driver. No Brushed ESC is required! Follow along step-by-step from assembly to programming.",
+    codeLink: ""
+  },
+  {
+    page: "ST8KdWPMzp4",
+    videoId: "ST8KdWPMzp4",
+    category: "Line Follower",
+    date: "January 13, 2024",
+    shortTitle: "Fast Line Follower Robot using PID",
+    title: "Fast Line Follower Robot using PID | How to Make Competitive LFR",
+    description: "A tutorial on creating a high-speed Line Follower Robot using PID control. Follow along step by step as we build and program an efficient, fast robot that tracks lines with great accuracy, and learn how to implement PID control for optimal performance.",
+    codeLink: ""
+  },
+  {
+    page: "6RsGF6A96AE",
+    videoId: "6RsGF6A96AE",
+    category: "Electronics",
+    date: "January 8, 2024",
+    shortTitle: "How To Test Battery Capacity Using HW-586 Battery Capacity Tester",
+    title: "How To Test Battery Capacity Using HW-586 Battery Capacity Tester",
+    description: "In this tutorial, learn how to test battery capacity using the HW-586 Battery Capacity Tester. This step-by-step guide covers the key features of the tester, the testing method, and how to read the results.",
+    codeLink: ""
+  },
+  {
+    page: "aEx78ulOg_0",
+    videoId: "aEx78ulOg_0",
+    category: "PCB",
+    date: "January 4, 2024",
+    shortTitle: "Hand Drawing PCB Layout Using Marker Pen and Etching",
+    title: "Hand Drawing PCB Layout Using Marker Pen and Etching | Printed Circuit Board Making",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "EjHZ4gRDKKo",
+    videoId: "EjHZ4gRDKKo",
+    category: "Arduino",
+    date: "December 21, 2023",
+    shortTitle: "DIY Self Balancing Robot using Arduino and MPU6050 Accelerometer",
+    title: "DIY Self Balancing Robot using Arduino and MPU6050 Accelerometer",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "ZPutfh1cwHA",
+    videoId: "ZPutfh1cwHA",
+    category: "Line Follower",
+    date: "December 15, 2023",
+    shortTitle: "6 Channel Line Sensor Array for LINE FOLLOWER ROBOT",
+    title: "6 Channel Line Sensor Array for LINE FOLLOWER ROBOT | Best IR Sensor For Line Follower Robot",
+    description: "In this step-by-step tutorial, learn how to create an Infrared (IR) Sensor Array using TCRT5000L sensors. Explore the principles behind IR sensors and discover how to assemble and calibrate multiple TCRT5000L units to build a versatile sensor array.",
+    codeLink: ""
+  },
+  {
+    page: "JFRFJf4Xcxw",
+    videoId: "JFRFJf4Xcxw",
+    category: "Competition",
+    date: "December 2, 2023",
+    shortTitle: "Soccer Bot Match",
+    title: "Soccer Bot Match | Robot Soccer Competition | IIUC Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "Juo_x-pgzqs",
+    videoId: "Juo_x-pgzqs",
+    category: "Soccer Bot",
+    date: "November 27, 2023",
+    shortTitle: "How to Make Soccer Bot using ESP32",
+    title: "How to Make Soccer Bot using ESP32 | Soccer Bot Components | Mobile App Controlled Soccer Bot",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "FTsBHb8g1wk",
+    videoId: "FTsBHb8g1wk",
+    category: "Arduino",
+    date: "November 18, 2023",
+    shortTitle: "How To Use Sim800l GSM Module with Arduino",
+    title: "How To Use Sim800l GSM Module with Arduino | SIM800l GSM Module Network Problem",
+    description: "In this tutorial video, learn how to use the GSM Sim800l module with an Arduino board. Discover step-by-step instructions on connecting the Sim800l module to the Arduino, configuring the necessary settings, and starting communication with a GSM network.",
+    codeLink: "https://sub4unlock.io/XjHUp"
+  },
+  {
+    page: "_Ok28f2Dv-Y",
+    videoId: "_Ok28f2Dv-Y",
+    category: "Arduino",
+    date: "November 14, 2023",
+    shortTitle: "Human Follower Smart Robot Car using ATmega328P",
+    title: "Human Follower Smart Robot Car using ATmega328P",
+    description: "In this step-by-step tutorial, we'll guide you through building a Human Follower Robot. We'll cover everything from assembling the hardware to programming the robot to follow you.",
+    codeLink: ""
+  },
+  {
+    page: "B6836aUVRT8",
+    videoId: "B6836aUVRT8",
+    category: "PCB",
+    date: "November 12, 2023",
+    shortTitle: "How to Make Professional Printed Circuit Board (PCB) at Home",
+    title: "How to Make Professional Printed Circuit Board (PCB) at Home | PCB Toner Transfer Method",
+    description: "In this tutorial, we'll guide you through creating professional-quality Printed Circuit Boards (PCBs) at home. We'll cover the entire process from designing your PCB layout to etching and assembling your board.",
+    codeLink: ""
+  },
+  {
+    page: "Ji0UnJf86ag",
+    videoId: "Ji0UnJf86ag",
+    category: "Arduino",
+    date: "October 29, 2023",
+    shortTitle: "Human Following Robot using Arduino: Step-by-Step Tutorial",
+    title: "Human Following Robot using Arduino: Step-by-Step Tutorial",
+    description: "In this step-by-step tutorial, we'll guide you through building a Human Follower Robot using an Arduino microcontroller. We'll cover everything from assembling the hardware to programming the robot to follow you.",
+    codeLink: ""
+  },
+  {
+    page: "TEyqKFT7BCA",
+    videoId: "TEyqKFT7BCA",
+    category: "ESP32",
+    date: "October 22, 2023",
+    shortTitle: "How to Make ESP32 RC Robotic Car: Step by Step Tutorial",
+    title: "How to Make ESP32 RC Robotic Car: Step by Step Tutorial",
+    description: "In this step-by-step tutorial, we'll guide you through building your very own ESP32 RC Robotic Car, from assembling the robot chassis to programming the ESP32 microcontroller for wireless control.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/ESP32-Robotic-Car"
+  },
+  {
+    page: "0cpmNQM2RV4",
+    videoId: "0cpmNQM2RV4",
+    category: "Line Follower",
+    date: "October 10, 2023",
+    shortTitle: "Line Follower Robot using Arduino and IR Sensor: Step-by-Step Tutorial",
+    title: "Line Follower Robot using Arduino and IR Sensor: Step-by-Step Tutorial",
+    description: "Learn how to build your own line-following robot with this step-by-step tutorial! We'll walk you through the entire process of creating a robotic vehicle that can autonomously follow a line on the ground.",
+    codeLink: "",
+    github: "https://github.com/aslam-Hossain-YT/Line-Follower-Robot"
+  },
+  {
+    page: "EEk9jwpTV1E",
+    videoId: "EEk9jwpTV1E",
+    category: "Electronics",
+    date: "October 2, 2023",
+    shortTitle: "High Capacity DIY 12 Volt Battery Pack using Lithium-ion Cell",
+    title: "High Capacity DIY 12 Volt Battery Pack using Lithium-ion Cell",
+    description: "In this video, we'll guide you through creating a 12 Volt Battery Pack using 18650 Lithium-ion Cells. Learn how to assemble and configure these cells to create a reliable battery pack for various applications.",
+    codeLink: ""
+  },
+  {
+    page: "E1z5GTvoCFU",
+    videoId: "E1z5GTvoCFU",
+    category: "Competition",
+    date: "September 26, 2023",
+    shortTitle: "Soccer Bot Competition 2024",
+    title: "Soccer Bot Competition 2024 | The RIVALRY That Will Change Everything!",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "4KS7YEXxPRM",
+    videoId: "4KS7YEXxPRM",
+    category: "Electronics",
+    date: "August 19, 2023",
+    shortTitle: "IR Sensor and Obstacle Detector Circuit: Breadboard Project",
+    title: "IR Sensor and Obstacle Detector Circuit: Breadboard Project",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "mj-AC6OXAZQ",
+    videoId: "mj-AC6OXAZQ",
+    category: "Electronics",
+    date: "August 6, 2023",
+    shortTitle: "Simple Touch Sensor / Switch Circuit: Breadboard Project",
+    title: "Simple Touch Sensor / Switch Circuit: Breadboard Project",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "ItF-K5zJyF8",
+    videoId: "ItF-K5zJyF8",
+    category: "Electronics",
+    date: "July 29, 2023",
+    shortTitle: "Fire Detector Circuit using BC547 Transistor: Breadboard Project",
+    title: "Fire Detector Circuit using BC547 Transistor: Breadboard Project",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "4-a9kJl-OhE",
+    videoId: "4-a9kJl-OhE",
+    category: "Electronics",
+    date: "July 20, 2023",
+    shortTitle: "FLIP FLOP LED Flasher Circuit using BC547 Transistor: Breadboard Project",
+    title: "FLIP FLOP LED Flasher Circuit using BC547 Transistor: Breadboard Project",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "Ll7BqF3qJck",
+    videoId: "Ll7BqF3qJck",
+    category: "Electronics",
+    date: "July 16, 2023",
+    shortTitle: "Simple LED Blink Circuit using BC547 Transistor: Breadboard Project",
+    title: "Simple LED Blink Circuit using BC547 Transistor: Breadboard Project",
+    description: "In this tutorial video, we will guide you through building the simplest LED blink circuit using just one transistor. With minimal components, this circuit is perfect for beginners eager to learn about electronics.",
+    codeLink: ""
+  },
+  {
+    page: "r1nODkyOey8",
+    videoId: "r1nODkyOey8",
+    category: "Electronics",
+    date: "July 14, 2023",
+    shortTitle: "Music Rhythm LED Light Circuit using Microphone: Breadboard Project",
+    title: "Music Rhythm LED Light Circuit using Microphone: Breadboard Project",
+    description: "In this step-by-step guide, we will walk you through building a music rhythm LED light circuit using readily available components. By the end of this tutorial, you'll have a fully functional circuit that reacts in real time to the audio around it.",
+    codeLink: ""
+  },
+  {
+    page: "U0gZA9k7W2o",
+    videoId: "U0gZA9k7W2o",
+    category: "Electronics",
+    date: "June 25, 2023",
+    shortTitle: "Dual LED Flasher Circuit using 555 Timer IC",
+    title: "Dual LED Flasher Circuit using 555 Timer IC | 555 Timer IC Project",
+    description: "In this tutorial video, we explore the construction and working principles of a dual LED flasher circuit using the versatile 555 Timer IC. Step-by-step instructions are provided, including the necessary components and circuit connections.",
+    codeLink: ""
+  },
+  {
+    page: "MkMApQjfnZY",
+    videoId: "MkMApQjfnZY",
+    category: "Arduino",
+    date: "June 4, 2023",
+    shortTitle: "How to Make Gas Leakage Alarm using Arduino and MQ135: Arduino Tutorial",
+    title: "How to Make Gas Leakage Alarm using Arduino and MQ135: Arduino Tutorial",
+    description: "In this tutorial, we will learn how to build an LPG gas detector using an Arduino and an MQ135 gas sensor. We will guide you step-by-step through setting up the Arduino, connecting the MQ135 sensor, and programming it to detect gas and trigger an alarm.",
+    codeLink: ""
+  },
+  {
+    page: "bk8a6Zvw-IU",
+    videoId: "bk8a6Zvw-IU",
+    category: "Arduino",
+    date: "June 1, 2023",
+    shortTitle: "Servo Motor SG90 Interfacing with Arduino",
+    title: "Servo Motor SG90 Interfacing with Arduino | Arduino Tutorial",
+    description: "Learn how to interface the SG90 servo motor with Arduino. A servo motor gives precise control of angular movement and is widely used in robotics and automation.",
+    codeLink: ""
+  },
+  {
+    page: "v2PZs-EP3vc",
+    videoId: "v2PZs-EP3vc",
+    category: "Electronics",
+    date: "May 27, 2023",
+    shortTitle: "Top 10 Fundamental Electronic Project Idea",
+    title: "Top 10 Fundamental Electronic Project Idea",
+    description: "A compilation of the top 10 fundamental electronic project ideas to get you started. Whether you're a beginner or have some experience with circuits, these projects are a great way to learn essential electronic principles.",
+    codeLink: ""
+  },
+  {
+    page: "GIbp8wyZ9YY",
+    videoId: "GIbp8wyZ9YY",
+    category: "PCB",
+    date: "May 12, 2023",
+    shortTitle: "How to Design PCB Layout in Proteus Software",
+    title: "How to Design PCB Layout in Proteus Software | Effortless Auto Routing Technology",
+    description: "",
+    codeLink: ""
+  },
+  {
+    page: "WWr9B6DdI7g",
+    videoId: "WWr9B6DdI7g",
+    category: "PCB",
+    date: "April 28, 2023",
+    shortTitle: "DIY PCB Without Toner Transfer",
+    title: "DIY PCB Without Toner Transfer | Ferric Chloride Etching PCB",
+    description: "",
+    codeLink: ""
   }
 ];
-// ====================================
+// ==================================================================
 
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
+{
+const $ = id => document.getElementById(id);
+const main = $("main");
+const COLORS = ["#1d2b5e", "#0b6e4f", "#7a1f1f", "#3b2a7a", "#0d5c8a", "#6b4a00"];
+let tab = "home", cat = "All", query = "";
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(k => k != null));
+  return n;
 }
-
-function thumb(p) {
-  const fallback = () => el("div", { className: "thumb", textContent: p.shortTitle });
-  if (!p.videoId) return fallback();
-  const img = el("img", { className: "thumb", alt: p.shortTitle, src: `https://i.ytimg.com/vi/${p.videoId}/hqdefault.jpg` });
-  img.onerror = () => img.replaceWith(fallback());
-  return img;
-}
-
-function card(p) {
-  const url = `?v=${p.page}`;
-  return el("article", { className: "card" },
-    el("a", { href: url }, thumb(p)),
-    el("span", { className: "tag", textContent: p.category }),
-    el("h2", { textContent: p.shortTitle }),
-    el("div", { className: "meta", textContent: `By ${AUTHOR} / ${p.date}` }),
-    el("p", { textContent: p.description.slice(0, 120) + "..." }),
-    el("a", { className: "more", href: url, textContent: "Read More" })
-  );
-}
-
-function post(p) {
-  const box = el("article", { className: "post" },
-    el("h1", { textContent: p.title }),
-    el("p", { className: "desc", textContent: p.description + " Don’t forget to like, share and subscribe for more projects!" })
-  );
-  if (p.codeLink) {
-    box.append(
-      el("h3", {}, "Circuit Diagram and Code: [ ", el("a", { href: p.codeLink, textContent: p.codeLink, target: "_blank", rel: "noopener" }), " ]"),
-      el("h3", { textContent: "How to Unlock the Code:" }),
-      el("ol", {},
-        el("li", { textContent: "1️⃣ Copy the link and paste it into a new browser." }),
-        el("li", { textContent: "2️⃣ You’ll be directed to my YouTube channel. Hit the Subscribe button!" }),
-        el("li", { textContent: "3️⃣ Go back to the browser, and the code will be unlocked! 💡 Already subscribed? Then return to the browser, there is no need to subscribe again!" })
-      )
-    );
-  } else {
-    box.append(el("h3", { textContent: "Circuit Diagram and Code: coming soon" }));
+function initials(name) { return name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase(); }
+function pic(cls, src, fallbackText) {
+  const box = el("div", { className: cls }, fallbackText);
+  if (src) {
+    const img = el("img", { src, alt: "" });
+    img.addEventListener("load", () => box.replaceChildren(img));
   }
-  const media = el("div", { className: "media" });
-  if (p.videoId) media.append(el("iframe", { className: "video", title: p.shortTitle, allowFullscreen: true,
-    referrerPolicy: "strict-origin-when-cross-origin", src: `https://www.youtube.com/embed/${p.videoId}` }));
-  if (FACEBOOK_PAGE) media.append(el("iframe", { className: "fb", title: "Facebook page",
-    src: `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PAGE)}&tabs=&width=500&height=500` }));
-  else media.append(el("div", { className: "side" },
-    el("h2", { textContent: "RoboTech Innovator" }),
-    el("p", { textContent: "Go through the link to view our available products:" }),
-    el("a", { className: "btn", href: PRODUCTS_LINK, textContent: "View Products", target: "_blank", rel: "noopener" })
-  ));
-  box.append(media, el("a", { className: "back", href: location.pathname, textContent: "← All projects" }));
+  return box;
+}
+function open(p) { location.hash = p.page; }
+
+function thumb(p, i) {
+  const fall = el("div", { className: "fall" }, el("small", { textContent: p.category }), p.shortTitle);
+  fall.style.background = `linear-gradient(135deg, ${COLORS[i % COLORS.length]}, #000a)`;
+  const box = el("div", { className: "th" }, fall, (p.codeLink || p.github) ? el("span", { className: "badge", textContent: "CODE" }) : null);
+  const srcs = [p.thumbnail, p.videoId && `thumbs/${p.videoId}.jpg`, p.videoId && `https://i.ytimg.com/vi/${p.videoId}/mqdefault.jpg`].filter(Boolean);
+  let k = 0;
+  const img = el("img", { alt: p.shortTitle, loading: "lazy", className: "pic" });
+  box.prepend(img);
+  img.addEventListener("load", () => { img.classList.add("ok"); fall.remove(); });
+  img.addEventListener("error", () => { if (++k < srcs.length) img.src = srcs[k]; else img.remove(); });
+  if (srcs.length) img.src = srcs[0];
   return box;
 }
 
-document.getElementById("home").href = location.pathname;
-const current = PROJECTS.find(p => p.page === new URLSearchParams(location.search).get("v"));
-if (current) {
-  document.title = current.title;
-  document.body.className = "single";
-  document.getElementById("main").append(post(current));
-} else {
-  document.getElementById("main").append(el("div", { className: "grid" }, ...PROJECTS.map(card)));
+function card(p, i) {
+  const c = el("article", { className: "card", tabIndex: 0 },
+    thumb(p, i),
+    el("div", { className: "info" },
+      pic("mini", CHANNEL.photo, initials(CHANNEL.name)),
+      el("div", {}, el("h3", { textContent: p.title }), el("p", { textContent: `${CHANNEL.name} · ${p.category} · ${p.date}` }))
+    ),
+    (p.codeLink || p.github) ? el("a", { className: "get", href: "#" + p.page, textContent: "Get Code" }) : null
+  );
+  c.addEventListener("click", e => { if (!e.target.closest("a")) open(p); });
+  c.addEventListener("keydown", e => { if (e.key === "Enter") open(p); });
+  return c;
+}
+
+function banner() {
+  const b = el("div", { className: "banner" });
+  if (CHANNEL.banner) {
+    const img = el("img", { src: CHANNEL.banner, alt: "" });
+    img.addEventListener("load", () => b.replaceChildren(img));
+  }
+  b.innerHTML = `<svg class="circ" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#7a8fb8" stroke-width="2">
+    <path d="M0 40h140l30 30h120M0 160h90l40-40h110M1200 40h-160l-30 30h-110M1200 160h-90l-40-40h-120"/>
+    <circle cx="290" cy="70" r="6"/><circle cx="240" cy="120" r="6"/><circle cx="900" cy="70" r="6"/><circle cx="950" cy="120" r="6"/></svg>`;
+  b.append(el("div", { className: "pill", textContent: "Service Available" }),
+    el("ul", {}, ...CHANNEL.services.map(s => el("li", { textContent: s }))));
+  return b;
+}
+
+function header() {
+  const about = el("p", { className: "about clamp", textContent: CHANNEL.about });
+  const more = el("button", { className: "more-btn", textContent: "...more" });
+  more.addEventListener("click", () => { const c = about.classList.toggle("clamp"); more.textContent = c ? "...more" : "less"; });
+  const links = CHANNEL.links.filter(l => l.url);
+  return el("section", { className: "chan" },
+    pic("avatar", CHANNEL.photo, initials(CHANNEL.name)),
+    el("div", {},
+      el("h1", { textContent: CHANNEL.name }),
+      el("div", { className: "stats" },
+        el("span", {}, el("b", { textContent: CHANNEL.handle })),
+        el("span", {}, el("b", { textContent: CHANNEL.subscribers }), " subscribers"),
+        el("span", {}, el("b", { textContent: CHANNEL.videos }), " videos"),
+        el("span", {}, el("b", { textContent: String(PROJECTS.length) }), " projects here")),
+      about, more,
+      links.length ? el("div", { className: "links" }, ...links.map(l => el("a", { href: l.url, target: "_blank", rel: "noopener", textContent: l.text }))) : null,
+      el("a", { className: "subscribe", href: CHANNEL.url + "?sub_confirmation=1", target: "_blank", rel: "noopener", textContent: "Subscribe" }))
+  );
+}
+
+function tabs() {
+  const t = el("nav", { className: "tabs", role: "tablist" });
+  for (const [id, label] of [["home", "Home"], ["videos", "Videos"], ["code", "Get Code"]]) {
+    const b = el("button", { role: "tab", textContent: label });
+    b.setAttribute("aria-selected", tab === id);
+    b.addEventListener("click", () => { tab = id; cat = "All"; home(); });
+    t.append(b);
+  }
+  return t;
+}
+
+function filtered() {
+  const q = query.trim().toLowerCase();
+  return PROJECTS.map((p, i) => [p, i]).filter(([p]) =>
+    (tab !== "code" || p.codeLink || p.github) &&
+    (cat === "All" || p.category === cat) &&
+    (!q || (p.title + " " + p.shortTitle + " " + p.category + " " + p.description).toLowerCase().includes(q)));
+}
+
+function grid(list) {
+  return list.length ? el("div", { className: "grid" }, ...list.map(([p, i]) => card(p, i)))
+                     : el("p", { className: "empty", textContent: "No projects found." });
+}
+
+function home() {
+  document.title = `${CHANNEL.name} | DIY Robotics Projects`;
+  const body = [banner(), header(), tabs()];
+  const list = filtered();
+  if (tab === "home" && !query) {
+    body.push(el("h2", { className: "sec", textContent: "For You" }),
+      el("div", { className: "row" }, ...list.slice(0, 6).map(([p, i]) => card(p, i))),
+      el("h2", { className: "sec", textContent: "All projects" }), grid(list));
+  } else {
+    const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
+    const chips = el("div", { className: "chips" }, ...cats.map(c => {
+      const b = el("button", { textContent: c });
+      b.setAttribute("aria-pressed", c === cat);
+      b.addEventListener("click", () => { cat = c; home(); });
+      return b;
+    }));
+    if (query) body.push(el("h2", { className: "sec", textContent: `Results for "${query}"` }));
+    body.push(chips, el("div", { style: "height:16px" }), grid(list));
+  }
+  main.replaceChildren(...body);
+}
+
+function lockBox(p) {
+  const KEY = "unlocked:" + p.videoId;
+  let done = false;
+  try { done = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  const wrap = el("div", { className: "lock" });
+  const status = el("p", { className: "lock-note" });
+  const btn = el("a", { className: "lock-btn", href: CHANNEL.url + "?sub_confirmation=1", target: "_blank", rel: "noopener", textContent: "🔒 Subscribe to Unlock" });
+  const show = () => {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    wrap.replaceChildren(
+      el("h4", {}, "Circuit Diagram and Code: [ ", el("a", { href: p.github, textContent: p.github, target: "_blank", rel: "noopener" }), " ]"),
+      el("p", { className: "lock-note", textContent: "✅ Code unlocked! Thanks for subscribing." }));
+  };
+  if (done) { show(); return wrap; }
+  btn.addEventListener("click", () => {
+    status.textContent = "⏳ Subscribe on my channel, then come back here. The code link will unlock...";
+    let left = 10;
+    const t = setInterval(() => {
+      left--;
+      if (left <= 0 && document.visibilityState === "visible") { clearInterval(t); show(); }
+      else if (left > 0) status.textContent = `⏳ Subscribe on my channel, then come back here. Unlocking in ${left}s...`;
+    }, 1000);
+  });
+  wrap.append(
+    el("h4", {}, "Circuit Diagram and Code: ", btn),
+    el("h4", { textContent: "How to Unlock the Code:" }),
+    el("ol", {},
+      el("li", { textContent: "1️⃣ Click the “Subscribe to Unlock” button." }),
+      el("li", { textContent: "2️⃣ You’ll be directed to my YouTube channel. Hit the Subscribe button!" }),
+      el("li", { textContent: "3️⃣ Come back to this page, and the code link will be unlocked! 💡 Already subscribed? Then just return to this page, there is no need to subscribe again!" })),
+    status);
+  return wrap;
+}
+
+function post(p) {
+  document.title = p.title;
+  const box = el("article", { className: "post" },
+    el("a", { className: "back", href: "#", textContent: "← All projects" }),
+    el("h1", { textContent: p.title }),
+    el("p", { className: "desc", textContent: (p.description || `In this video, I will show you ${p.shortTitle}. Watch the full video on my YouTube channel to understand the circuit, code and working process.`) + " Don’t forget to like, share and subscribe for more projects!" }));
+  if (p.codeLink) {
+    box.append(
+      el("h4", {}, "Circuit Diagram and Code: [ ", el("a", { href: p.codeLink, textContent: p.codeLink, target: "_blank", rel: "noopener" }), " ]"),
+      el("h4", { textContent: "How to Unlock the Code:" }),
+      el("ol", {},
+        el("li", { textContent: "1️⃣ Copy the link and paste it into a new browser." }),
+        el("li", { textContent: "2️⃣ You’ll be directed to my YouTube channel. Hit the Subscribe button!" }),
+        el("li", { textContent: "3️⃣ Go back to the browser, and the code will be unlocked! 💡 Already subscribed? Then return to the browser, there is no need to subscribe again!" })));
+  } else if (p.github) {
+    box.append(lockBox(p));
+  }
+  main.replaceChildren(box);
+  scrollTo(0, 0);
+}
+
+function route() {
+  const key = location.hash.slice(1) || new URLSearchParams(location.search).get("v");
+  const p = PROJECTS.find(x => x.page === key);
+  p ? post(p) : home();
+}
+
+$("search").addEventListener("submit", e => {
+  e.preventDefault();
+  query = $("q").value;
+  if (location.hash.length > 1) { location.hash = ""; } else { route(); }
+});
+$("q").addEventListener("input", () => { if (!$("q").value && query) { query = ""; route(); } });
+addEventListener("hashchange", route);
+route();
 }
 </script>
 </body>
