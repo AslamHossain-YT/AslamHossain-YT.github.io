@@ -34,13 +34,25 @@ main{max-width:1284px;margin:0 auto;padding:0 24px 60px}
 @media(max-width:600px){main{padding:0 12px 40px}}
 
 /* banner */
-.banner{position:relative;margin-top:4px;height:clamp(90px,16vw,206px);border-radius:14px;overflow:hidden;
-  background:linear-gradient(110deg,#e9f4ff 0%,#fff 45%,#e9f4ff 100%);color:#1a2b6b;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px)}
+.banner{position:relative;margin-top:4px;height:clamp(90px,16vw,206px);border-radius:14px;overflow:hidden;background:#0a1a3a}
 .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner svg.circ{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
-.banner .pill{position:relative;background:#2c3d9b;color:#fff;font-weight:500;font-size:clamp(11px,1.6vw,20px);padding:.35em 1.4em .35em 1em;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
-.banner ul{position:relative;list-style:none;font-size:clamp(9px,1.3vw,16px);font-weight:500;line-height:1.5}
-.banner ul li::before{content:"* "}
+.banner svg.elec{position:absolute;inset:0;width:100%;height:100%;display:block}
+.elec .pulse path{stroke-dasharray:14 260;animation:flow 3s linear infinite}
+@keyframes flow{from{stroke-dashoffset:274}to{stroke-dashoffset:0}}
+.elec .blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.elec .spin{transform-box:fill-box;transform-origin:center}
+.elec .spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.elec .sweep{transform-box:view-box;transform-origin:0 0;animation:sweep 2.4s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-70deg)}to{transform:rotate(70deg)}}
+.elec .bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.elec .wave{animation:wave 1.5s ease-out infinite;opacity:0}
+@keyframes wave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.elec .chg{animation:chg 2s steps(1) infinite}
+@keyframes chg{0%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.elec *{animation:none!important}}
 
 /* channel header */
 .chan{display:flex;gap:24px;align-items:center;padding:20px 0 8px}
@@ -53,9 +65,16 @@ main{max-width:1284px;margin:0 auto;padding:0 24px 60px}
 .about{margin-top:8px;color:var(--sub);font-size:14px;max-width:720px}
 .about.clamp{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .more-btn{font-weight:500;color:var(--ink);font-size:14px}
-.links{margin-top:6px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
-.links a{color:var(--blue);font-weight:500}
-.subscribe{display:inline-flex;align-items:center;margin-top:12px;height:40px;padding:0 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:500}
+.aboutbox{margin-top:16px}
+.aboutbox h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.links{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 10px}
+.links a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;padding:6px 14px 6px 6px;border-radius:40px;background:var(--chip,rgba(127,127,127,.12))}
+.links a:hover{filter:brightness(.95);text-decoration:none}
+.ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:14px;height:14px;fill:currentColor}
+.ico.fb{background:#1877f2}.ico.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.ico.in{background:#0a66c2}
+.ico.wa{background:#25d366}.ico.tg{background:#229ed9}.ico.mail{background:#ea4335}
+.subscribe{display:flex;width:fit-content;align-items:center;margin-top:12px;height:40px;padding:0 18px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:500}
 .subscribe:hover{opacity:.85}
 @media(max-width:600px){.chan{gap:14px;align-items:flex-start}}
 
@@ -133,10 +152,13 @@ const CHANNEL = {
   photo: "avatar.jpg", // profile photo URL (leave "" to show initials)
   banner: "",       // banner image URL (leave "" to use the built-in banner)
   about: "Hi Everyone! I'm Aslam Hossain, a passionate graduate in Electronic and Telecommunication Engineering. On this channel I share DIY robotics, Arduino and ESP32 projects with full circuit diagrams and code.",
-  services: ["School, College, University Project Build", "PCB Designing and Manufacture", "Competitive Line Follower Robot Build"],
-  links: [
-    { text: "Facebook", url: "" },                                 // add your Facebook page URL
-    { text: "View Products", url: "https://wa.me/c/8801647467658" }
+  links: [   // same links as the YouTube channel's About section
+    { text: "Facebook Page", icon: "fb", url: "https://www.facebook.com/RoboTechInnovator" },
+    { text: "Instagram (For Contact)", icon: "ig", url: "https://www.instagram.com/robotech_innovator?igsh=dHUzNTBtajcyNnJv" },
+    { text: "LinkedIn", icon: "in", url: "https://www.linkedin.com/in/md-aslam-hossain-14719628a/" },
+    { text: "WhatsApp (Products)", icon: "wa", url: "https://wa.me/c/8801647467658" },
+    { text: "Telegram (Helpline)", icon: "tg", url: "https://t.me/+NmZDetFcTvA0MGU1" },
+    { text: "aslamhshakil20@gmail.com", icon: "mail", url: "mailto:aslamhshakil20@gmail.com" }
   ]
 };
 
@@ -1475,13 +1497,171 @@ function banner() {
     const img = el("img", { src: CHANNEL.banner, alt: "" });
     img.addEventListener("load", () => b.replaceChildren(img));
   }
-  b.innerHTML = `<svg class="circ" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#7a8fb8" stroke-width="2">
-    <path d="M0 40h140l30 30h120M0 160h90l40-40h110M1200 40h-160l-30 30h-110M1200 160h-90l-40-40h-120"/>
-    <circle cx="290" cy="70" r="6"/><circle cx="240" cy="120" r="6"/><circle cx="900" cy="70" r="6"/><circle cx="950" cy="120" r="6"/></svg>`;
-  b.append(el("div", { className: "pill", textContent: "Service Available" }),
-    el("ul", {}, ...CHANNEL.services.map(s => el("li", { textContent: s }))));
+  b.innerHTML = `<svg class="elec" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a3a"/><stop offset=".5" stop-color="#0f2f5c"/><stop offset="1" stop-color="#0a1a3a"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#2a4f86"/></pattern>
+    <radialGradient id="glowR"><stop offset="0" stop-color="#ff5a5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#4dff88" stop-opacity=".9"/><stop offset="1" stop-color="#4dff88" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#4db8ff" stop-opacity=".9"/><stop offset="1" stop-color="#4db8ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef5"/><stop offset=".5" stop-color="#a9b6c6"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
+  </defs>
+  <rect width="1200" height="200" fill="url(#bgG)"/>
+  <rect width="1200" height="200" fill="url(#dots)"/>
+
+  <!-- PCB traces -->
+  <g fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path id="t1" d="M0 30H90l20 20h120"/>
+    <path d="M0 175H120l25-25h90"/>
+    <path d="M405 100h40M640 70h40l20-20h20M640 130h60M800 160h50M930 40h60l20 20h20M1060 160h40l25-25h75M1090 30h110"/>
+  </g>
+  <g fill="none" stroke="#5ee6ff" stroke-width="3" stroke-linecap="round" class="pulse">
+    <path d="M0 30H90l20 20h120"/>
+    <path d="M0 175H120l25-25h90" style="animation-delay:-1.2s"/>
+    <path d="M405 100h40" style="animation-delay:-.6s"/>
+    <path d="M640 70h40l20-20h20" style="animation-delay:-1.8s"/>
+    <path d="M640 130h60" style="animation-delay:-.3s"/>
+    <path d="M930 40h60l20 20h20" style="animation-delay:-2.2s"/>
+    <path d="M1060 160h40l25-25h75" style="animation-delay:-1s"/>
+    <path d="M1090 30h110" style="animation-delay:-2.6s"/>
+  </g>
+  <g fill="#5ee6ff"><circle cx="230" cy="50" r="3"/><circle cx="235" cy="150" r="3"/><circle cx="720" cy="50" r="3"/><circle cx="1030" cy="60" r="3"/></g>
+
+  <!-- resistor -->
+  <g class="bob" style="animation-delay:-.5s">
+    <path d="M20 95h22M98 95h22" stroke="#c9d3df" stroke-width="3"/>
+    <rect x="42" y="84" width="56" height="22" rx="10" fill="#e6c79c"/>
+    <rect x="52" y="84" width="5" height="22" fill="#8b4513"/><rect x="63" y="84" width="5" height="22" fill="#111"/>
+    <rect x="74" y="84" width="5" height="22" fill="#e53935"/><rect x="88" y="84" width="4" height="22" fill="#d4af37"/>
+  </g>
+
+  <!-- LEDs -->
+  <g transform="translate(150 105)">
+    <circle cy="-6" r="26" fill="url(#glowR)" class="blink"/>
+    <path d="M-5 14v30M5 14v24" stroke="#c9d3df" stroke-width="3"/>
+    <path d="M-11 14v-20a11 11 0 0 1 22 0v20z" fill="#ff3b3b" opacity=".92"/><rect x="-13" y="12" width="26" height="5" rx="1" fill="#d22"/>
+  </g>
+  <g transform="translate(190 125)">
+    <circle cy="-6" r="22" fill="url(#glowG)" class="blink" style="animation-delay:-.7s"/>
+    <path d="M-4 12v26M4 12v20" stroke="#c9d3df" stroke-width="3"/>
+    <path d="M-9 12v-16a9 9 0 0 1 18 0v16z" fill="#2ee86b" opacity=".92"/><rect x="-11" y="10" width="22" height="4" rx="1" fill="#1bb553"/>
+  </g>
+
+  <!-- Arduino Uno -->
+  <g transform="translate(250 38)">
+    <rect width="155" height="118" rx="8" fill="#00878f" stroke="#00a5ad" stroke-width="2"/>
+    <rect x="-10" y="14" width="34" height="28" rx="2" fill="url(#metal)"/>
+    <rect x="-6" y="80" width="28" height="24" rx="3" fill="#222"/>
+    <rect x="36" y="6" width="110" height="10" fill="#1a1a1a"/><rect x="50" y="102" width="96" height="10" fill="#1a1a1a"/>
+    <g fill="#d4af37"><circle cx="41" cy="11" r="1.6"/><circle cx="51" cy="11" r="1.6"/><circle cx="61" cy="11" r="1.6"/><circle cx="71" cy="11" r="1.6"/><circle cx="81" cy="11" r="1.6"/><circle cx="91" cy="11" r="1.6"/><circle cx="101" cy="11" r="1.6"/><circle cx="111" cy="11" r="1.6"/><circle cx="121" cy="11" r="1.6"/><circle cx="131" cy="11" r="1.6"/><circle cx="141" cy="11" r="1.6"/>
+      <circle cx="56" cy="107" r="1.6"/><circle cx="66" cy="107" r="1.6"/><circle cx="76" cy="107" r="1.6"/><circle cx="86" cy="107" r="1.6"/><circle cx="96" cy="107" r="1.6"/><circle cx="106" cy="107" r="1.6"/><circle cx="116" cy="107" r="1.6"/><circle cx="126" cy="107" r="1.6"/><circle cx="136" cy="107" r="1.6"/></g>
+    <rect x="62" y="62" width="78" height="20" rx="2" fill="#1d1d1d"/>
+    <g stroke="#bbb" stroke-width="2"><path d="M68 62v-4M78 62v-4M88 62v-4M98 62v-4M108 62v-4M118 62v-4M128 62v-4M68 82v4M78 82v4M88 82v4M98 82v4M108 82v4M118 82v4M128 82v4"/></g>
+    <rect x="40" y="30" width="16" height="12" rx="2" fill="url(#metal)"/>
+    <circle cx="140" cy="28" r="3.5" fill="#ffb300" class="blink" style="animation-duration:.8s"/>
+    <circle cx="130" cy="28" r="3" fill="#4dff88"/>
+    <circle cx="12" cy="56" r="5" fill="#ddd"/><circle cx="146" cy="96" r="4" fill="#007077"/>
+  </g>
+
+  <!-- DC motor with wheel -->
+  <g transform="translate(470 100)">
+    <rect x="-26" y="-18" width="44" height="36" rx="6" fill="url(#metal)"/>
+    <rect x="-34" y="-12" width="10" height="24" rx="2" fill="#f2c200"/>
+    <rect x="18" y="-3" width="10" height="6" fill="#ccc"/>
+    <g transform="translate(46 0)"><g class="spin" style="animation-duration:1.2s">
+      <circle r="28" fill="#222" stroke="#f2c200" stroke-width="4"/>
+      <path d="M0-24V24M-24 0H24M-17-17L17 17M17-17L-17 17" stroke="#f2c200" stroke-width="3"/>
+      <circle r="6" fill="#f2c200"/></g></g>
+  </g>
+
+  <!-- ESP32 dev board -->
+  <g transform="translate(565 30)" class="bob">
+    <rect width="76" height="140" rx="5" fill="#1b1b1b" stroke="#333" stroke-width="2"/>
+    <rect x="10" y="6" width="56" height="22" rx="2" fill="#0f0f0f"/>
+    <path d="M16 12h8v10h8v-10h8v10h8v-10h8" fill="none" stroke="#d4af37" stroke-width="2"/>
+    <rect x="10" y="32" width="56" height="58" rx="3" fill="url(#metal)"/>
+    <rect x="26" y="108" width="24" height="22" rx="2" fill="#2a2a2a"/>
+    <rect x="28" y="132" width="20" height="10" rx="2" fill="url(#metal)"/>
+    <g fill="#d4af37"><circle cx="5" cy="40" r="1.8"/><circle cx="5" cy="52" r="1.8"/><circle cx="5" cy="64" r="1.8"/><circle cx="5" cy="76" r="1.8"/><circle cx="5" cy="88" r="1.8"/><circle cx="5" cy="100" r="1.8"/><circle cx="5" cy="112" r="1.8"/><circle cx="5" cy="124" r="1.8"/>
+      <circle cx="71" cy="40" r="1.8"/><circle cx="71" cy="52" r="1.8"/><circle cx="71" cy="64" r="1.8"/><circle cx="71" cy="76" r="1.8"/><circle cx="71" cy="88" r="1.8"/><circle cx="71" cy="100" r="1.8"/><circle cx="71" cy="112" r="1.8"/><circle cx="71" cy="124" r="1.8"/></g>
+    <circle cx="16" cy="104" r="9" fill="url(#glowB)" class="blink" style="animation-duration:1.4s"/>
+    <circle cx="16" cy="104" r="3" fill="#4db8ff"/>
+    <circle cx="60" cy="104" r="3" fill="#ff4d4d"/>
+    <g fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" transform="translate(38 -2)">
+      <path d="M-8-6a11 11 0 0 1 16 0" class="wave"/><path d="M-14-12a19 19 0 0 1 28 0" class="wave" style="animation-delay:.4s"/></g>
+  </g>
+
+  <!-- Ultrasonic sensor HC-SR04 -->
+  <g transform="translate(720 70)">
+    <rect width="110" height="56" rx="4" fill="#1565c0" stroke="#1e88e5" stroke-width="2"/>
+    <g><circle cx="27" cy="28" r="21" fill="url(#metal)"/><circle cx="27" cy="28" r="14" fill="#2b2b2b"/><circle cx="27" cy="28" r="10" fill="none" stroke="#555" stroke-dasharray="2 2"/></g>
+    <g><circle cx="83" cy="28" r="21" fill="url(#metal)"/><circle cx="83" cy="28" r="14" fill="#2b2b2b"/><circle cx="83" cy="28" r="10" fill="none" stroke="#555" stroke-dasharray="2 2"/></g>
+    <rect x="48" y="4" width="14" height="8" rx="2" fill="#d4af37"/>
+    <path d="M40 56v12M50 56v12M60 56v12M70 56v12" stroke="#c9d3df" stroke-width="2.5"/>
+    <g fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" transform="translate(55 -6)">
+      <path d="M-14 0a20 20 0 0 1 28 0" class="wave"/><path d="M-24-10a34 34 0 0 1 48 0" class="wave" style="animation-delay:.5s"/><path d="M-34-20a48 48 0 0 1 68 0" class="wave" style="animation-delay:1s"/></g>
+  </g>
+
+  <!-- Servo -->
+  <g transform="translate(870 100)">
+    <rect x="-34" y="-22" width="68" height="46" rx="5" fill="#1e5aa8"/>
+    <rect x="-46" y="-6" width="92" height="10" rx="3" fill="#1e5aa8"/>
+    <circle cx="-40" cy="-1" r="3" fill="#0a1a3a"/><circle cx="40" cy="-1" r="3" fill="#0a1a3a"/>
+    <circle cx="-14" cy="-22" r="12" fill="#e0e0e0"/>
+    <g transform="translate(-14 -22)"><g class="sweep">
+      <path d="M-5 0L-3-38a4 4 0 0 1 6 0L5 0z" fill="#fff" stroke="#bbb"/><circle r="6" fill="#fff" stroke="#bbb"/></g></g>
+    <path d="M34 12c18 0 18 30 40 30" fill="none" stroke="#e65100" stroke-width="3"/>
+    <path d="M34 16c14 0 14 30 40 30" fill="none" stroke="#c62828" stroke-width="3"/>
+  </g>
+
+  <!-- Capacitors -->
+  <g transform="translate(975 60)" class="bob" style="animation-delay:-1.3s">
+    <path d="M10 70v26M24 70v20" stroke="#c9d3df" stroke-width="3"/>
+    <rect width="34" height="72" rx="6" fill="#1e3fa8"/>
+    <rect x="24" width="10" height="72" rx="3" fill="#90a4d8"/>
+    <ellipse cx="17" cy="2" rx="17" ry="4" fill="#b0bec5"/>
+  </g>
+  <g transform="translate(1035 120)">
+    <path d="M-4 10v22M4 10v22" stroke="#c9d3df" stroke-width="2.5"/>
+    <ellipse cx="0" cy="0" rx="13" ry="12" fill="#f5a623"/>
+  </g>
+
+  <!-- 555 IC (DIP) -->
+  <g transform="translate(1020 22)">
+    <g stroke="#c9d3df" stroke-width="3"><path d="M8 0v-6M20 0v-6M32 0v-6M44 0v-6M8 34v6M20 34v6M32 34v6M44 34v6"/></g>
+    <rect width="52" height="34" rx="3" fill="#222"/><circle cx="8" cy="9" r="3" fill="#444"/>
+  </g>
+
+  <!-- Battery -->
+  <g transform="translate(1090 68)" class="bob" style="animation-delay:-2s">
+    <rect width="40" height="88" rx="8" fill="#2e7d32"/>
+    <rect x="12" y="-7" width="16" height="9" rx="2" fill="url(#metal)"/>
+    <rect x="6" y="8" width="28" height="72" rx="4" fill="#123d16"/>
+    <rect x="9" y="62" width="22" height="14" rx="2" fill="#7CFC00" class="chg"/>
+    <rect x="9" y="45" width="22" height="14" rx="2" fill="#7CFC00" class="chg" style="animation-delay:.4s"/>
+    <rect x="9" y="28" width="22" height="14" rx="2" fill="#7CFC00" class="chg" style="animation-delay:.8s"/>
+    <rect x="9" y="11" width="22" height="14" rx="2" fill="#7CFC00" class="chg" style="animation-delay:1.2s"/>
+  </g>
+
+  <!-- Gear + potentiometer -->
+  <g transform="translate(1165 150)"><g class="spin" style="animation-duration:6s">
+    <path d="M-4-24h8l2 7 6 3 6-4 6 6-4 6 3 6 7 2v8l-7 2-3 6 4 6-6 6-6-4-6 3-2 7h-8l-2-7-6-3-6 4-6-6 4-6-3-6-7-2v-8l7-2 3-6-4-6 6-6 6 4 6-3z" fill="#607d8b"/><circle r="8" fill="#0f2f5c"/></g></g>
+  <g transform="translate(540 170)">
+    <rect x="-16" y="-10" width="32" height="20" rx="3" fill="#1e5aa8"/>
+    <g class="sweep" style="animation-duration:3s"><circle r="9" fill="#cfd8dc"/><path d="M0 0v-9" stroke="#333" stroke-width="3"/></g>
+  </g>
+</svg>`;
   return b;
 }
+
+const ICONS = {
+  fb: '<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+  in: '<svg viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9.5 9H13v1.6c.5-.9 1.7-1.9 3.6-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.5v-5c0-1.2 0-2.8-1.7-2.8S14 13.5 14 14.9V20H9.5z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.1.1.7-.2 1.3z"/></svg>',
+  tg: '<svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.5zM8.8 13.4l9.6-6c.4-.3.8-.1.5.2l-8 7.3-.3 3.3z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.2 7 12 11.5 18.8 7z"/></svg>'
+};
 
 function header() {
   const about = el("p", { className: "about clamp", textContent: CHANNEL.about });
@@ -1498,8 +1678,15 @@ function header() {
         el("span", {}, el("b", { textContent: CHANNEL.videos }), " videos"),
         el("span", {}, el("b", { textContent: String(PROJECTS.length) }), " projects here")),
       about, more,
-      links.length ? el("div", { className: "links" }, ...links.map(l => el("a", { href: l.url, target: "_blank", rel: "noopener", textContent: l.text }))) : null,
-      el("a", { className: "subscribe", href: CHANNEL.url + "?sub_confirmation=1", target: "_blank", rel: "noopener", textContent: "Subscribe" }))
+      el("a", { className: "subscribe", href: CHANNEL.url + "?sub_confirmation=1", target: "_blank", rel: "noopener", textContent: "Subscribe" }),
+      links.length ? el("div", { className: "aboutbox" },
+        el("h3", { textContent: "About" }),
+        el("div", { className: "links" }, ...links.map(l => {
+          const a = el("a", { href: l.url, rel: "noopener", textContent: l.text });
+          if (!l.url.startsWith("mailto:")) a.target = "_blank";
+          const i = el("span", { className: "ico " + l.icon }); i.innerHTML = ICONS[l.icon] || "";
+          a.prepend(i); return a;
+        }))) : null)
   );
 }
 
